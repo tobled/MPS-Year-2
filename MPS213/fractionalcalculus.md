@@ -153,7 +153,7 @@ a is the lower bound, p is the order
 So piece-wise:
 
 $$
-_{a}D^{p}_{t} = \begin{dcases}
+~_{a}D^{p}_{t} = \begin{dcases}
   \left(\frac{d}{dt}\right)^{k} ~_{\alpha}\int_{a}^{t} f(x)~dx^{\alpha} & \text{if } p > 0 \\
   ~_{|p|}\int_{a}^{t} f(x)~dx^{p} & \text{if } p < 0
 \end{dcases}
@@ -161,6 +161,6 @@ _{a}D^{p}_{t} = \begin{dcases}
 \qquad \text{where } p+\alpha = \text{integer } k
 $$
 
-it is so bizarre to me that its called the differintegral anyways, $_{a}D^{p}_{t}$ is non-local and 'has memory' meaning that the surrounding function influences its derivative value. But actually they become local if the order $p$ is an integer gadzooks
+it is so bizarre to me that its called the differintegral anyways, $~_{a}D^{p}_{t}$ is non-local and 'has memory' meaning that the surrounding function influences its derivative value. But actually they become local if the order $p$ is an integer gadzooks
 
 So bizarre in fact that there is not one generally accepted interpretation of a fractional derivative
