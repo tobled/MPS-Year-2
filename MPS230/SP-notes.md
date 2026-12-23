@@ -704,3 +704,129 @@ The Q-Value may be positive, negative, or zero:
 
 - If $Q > 0$, Exothermic reaction, rest energy is converted to kinetic energy of the final products
 - If $Q < 0$, Endothermic reaction, kinetic energy must be supplied which is converted to additional rest energy
+
+### Minimum Energy Required for Endothermic Reaction
+
+Kinetic energy supplied must be $< 0$
+
+#### COM frame
+
+In the COM frame, the total momentum is zero. Momentum conservation allows the final products to be generated stationary at the threshold so,
+
+```math
+T_{cm}^{tot} = -Q
+```
+
+where
+
+```math
+T_{cm}^{tot} = T_{cm}^{X} + T_{cm}^{a}
+```
+
+is the total kinetic energy in the COM frame
+
+#### Laboratory frame
+
+Nucleus is taken to be at rest, so
+
+```math
+T_{X}= 0
+```
+
+Because the incoming projectile carries a momentum, the final products cannot have 0 kinetic energy.
+
+The minim projectile kinetic energy in the laboratory frame is called the threshold energy (Endothermic)
+
+With kinetic energies much smaller than the corresponding rest energies, the non-relatavistic relation between the laboratory and COM kinetic energies may be used
+
+```math
+T_{cm}^{tot} = \frac{m_{X}}{m_{X}+m_{a}}T_{a}
+```
+
+$T_{cm}^{tot}$ is the total kinetic energy in the COM and $T_{a}$ is the kinetic energy in the laboratory frame
+
+Using the above relation and the minimum energy condition in the COM frame the threshold energy is
+
+```math
+T_{a}^{thr} = -\frac{m_{X}+m_{a}}{m_{X}}Q
+```
+
+## Nuclear Fission
+
+A heavy nuclei in the uranium range will have a BE of around 7.6 MeV per nucleon, if it divides in 2 then the average BE per nucleon becomes approximately 8.5 MeV
+
+### Spontaneous
+
+In the liquid drop model the fission process is described by a deformation parameter $s$. For small $s$, the surface energy increases rapidly over the coulomb energy which causes $V(s)$ to rise. As $s$ increases, the 2 lobes form connected by a narrowing neck. They separate into 2 fragment, by which the surface energy remains constant while $V(s)$ decreases as the fragments move apart.
+
+Changes in $V(s)$ form a barrier, 6 MeV above $V(0)$ for heavy nuclei while $V(0)$ lies roughly 200 MeV above $V(\infty)$. The nucleus occupies a potential well and is stable against fission. Spontaneous fission can occur via quantum-mechanical tunnelling with a small probability of occurring.
+
+### Induced
+
+Providing the activation energy using a nucleus can start the fission process. A nucleus that absorbs an electron will merge and form an intermediate compound nucleus in an excited state with extra energy. For example
+
+```math
+E_{ex} = [m(^{235}_{92}U) + m(_{0}^{1}n) - m(^{236}_{92}U)]c^{2}
+```
+
+This is equal to $6.5$ MeV which is positive meaning that the energy required to excite $^{236}_{92}U$ into a fissionable state is exceeded by the energy gained when $^{235}_{92}U$ captures a neutron. This means that $^{235}_{92}U$ can undergo fission with thermal neutrons (0 kinetic energy)
+
+The compound may capture the neutron and de-excite by emitting a gamma ray before it undergoes the deformation required for fission. Capture followed by gamma emission is the dominant mode
+
+Fission produces 2 fission fragments, 2-3 prompt neutrons, neutron-rich fragments that undergo successive $\beta$ decays toward stability, and prompt $\gamma$ rays as well as $\gamma$ rays from fragment de-excitation.
+
+### Criticality and Chain Reactions
+
+Neutron multiplication factor is
+
+```math
+k = \frac{\text{no. of neutrons produced at stage }n+1}{\text{no. of neutrons produced at stage}n}
+```
+
+The value of $k$ determines the criticality of a nuclear system
+
+- $k<1$: the chain reaction dies out
+- $k>1$: the reaction grows exponentially until the fissile material is depleted
+- $k=1$: a steady, controlled reaction
+
+$F$ may be refered to the fractional abundance of something
+
+```math
+\sigma_{tot} = F(\sigma^{235}_{f} + \sigma^{235}_{c}) + (1-F)(\sigma_{f}^{238} + \sigma_{c}^{238})
+```
+
+where $\sigma_{c}$ and $\sigma_{f}$ are the capture and fission cross sections respectively. The probability that a neutron interacts with a given isotope and induces fission is:
+
+```math
+P_{f}^{^{235}U} = \frac{F\sigma^{235}_{f}}{\sigma_{tot}} \qquad P_{f}^{^{238}U} = \frac{(1-F)\sigma^{238}_{f}}{\sigma_{tot}}
+```
+
+```math
+k = N_{^{235}U}P_{f}^{^{235}U} + N_{^{238}U}P_{f}^{^{238}U} = \frac{N_{^{235}U}F\sigma^{235}_{f} + N_{^{238}U}(1-F)\sigma_{f}^{238}}{\sigma_{tot}}
+```
+
+If $\sigma_{tot} \approx 2.958$ barns for fast neutrons:
+
+```math
+k = 0.283
+```
+
+This is less than 1 so the reaction is not self-sustainting with fast neutrons
+
+## Fusion
+
+Fusion is the amalgamation of two nuclei of very low mass number to form a more stable nucleus. We see that this stability rises until around $A=60$
+
+## Biological Effects of Radiation
+
+Ionizing radiation includes photons, electron and positrons, muons, protons, alpha particles, and heavy nuclei.
+
+An absorbed does is measured in Gray (Gy) defined as $1 \mathrm{Gy}$ = $1 \mathrm{Jkg^{-1}}$. This is the energy deposited per unit mass. Because different radiation types produce different biological effects for the same absorbed does, we use the equivalent dose.
+
+Measured in sievert (Sv)
+
+```math
+H = W_{R} D
+```
+
+where $H$ is the equivalent dose, $D$ is the absorbed dose, and $W_{R}$ is the radiation weighting factor. $W_{R}$ reflects how densely energy is deposited along the track.
