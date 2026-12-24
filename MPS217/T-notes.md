@@ -390,6 +390,105 @@ Minus sign for an attractive interaction, divide by two to avoid double counting
 a' \equiv 3 \beta b'
 ```
 
+Interactions between molecules like the total nearest neighbour interaction energy in a lattice gas is:
+
+```math
+E = -\frac{a'N^{2}}{V}
+```
+
+Recall that force and energy are related through
+
+```math
+F = -\frac{dE}{dx}
+```
+
+If we change the volume by moving one side of the container by $dx$ whilst keeping the arrea constant, the volume change is $dV = Adx$
+
+```math
+F = -A\frac{dE}{dV}
+```
+
+This means that the prerssure due to the interactions is
+
+```math
+p = \frac{F}{A} = -\frac{dE}{dV} = -\frac{a'N^{2}}{V^{2}}
+```
+
+#### VdW Isotherms
+
+```math
+p = \frac{Nk_{b}T}{V-Nb'} - a'\left(\frac{N}{V}\right)^{2}
+```
+
+- Above a critical temperature, isotherms are similar to ideal gas
+- Below a critical temperature, isotherms are distorted
+
+![vdwiso](./pic/vdwiso.png)
+
+Critical point corresponds to when
+
+```math
+\left(\frac{\partial p}{\partial V}\right)_{T} = 0 \qquad \left(\frac{\partial^{2} p}{\partial V^{2}}\right)_{T} = 0
+```
+
+Hence:
+
+```math
+T_{c} = \frac{8a'}{27k_{B}b'} \qquad V_{c} = 3Nb' \qquad p_{c} = \frac{a'}{27b'^{2}}
+```
+
+Below critical temperature there are 3 different volumes for a given pressure which is unphysical, these regions represent the formation of a condensed phase (liquid or solid)
+
+#### Maxwell Proposal
+
+VdW isotherm below $T_{c}$ could be interpreted as a coexistence between a low density gas and a high density liquid
+
+Assume the points where this happens have equal areas above and below
+
+![liquidgas2point](./pic/liquidgas.png)
+
+#### Scaled VdW
+
+To write in dimensionless form, use critical points such that:
+
+```math
+\tilde{p} = \frac{p}{p_{c}} \qquad \tilde{V} = \frac{V}{V_{c}} \qquad \tilde{T} = \frac{T}{T_{c}}
+```
+
+```math
+\tilde{p}p_{c} = p \qquad \tilde{V}V_{c} = V \qquad \tilde{T}T_{c} = T
+```
+
+Substitute into VdW equation of state
+
+```math
+\left(p + \frac{a'N^{2}}{V^{2}}\right)(V-Nb') = Nk_{B}T
+```
+
+We find:
+
+```math
+\left(\frac{a'}{27b'^{2}}\tilde{p} + \frac{a'N^{2}}{9N^{2}b'^{2}\tilde{V}^{2}}\right)(3Nb'\tilde{V}-Nb') = \frac{Nk_{B}\cdot 8a' \tilde{T}}{27k_{B}b'}
+```
+
+This gives:
+
+```math
+\frac{a'}{9b'^{2}}\left(\frac{\tilde{p}}{3}+\frac{1}{\tilde{V}^{2}}\right)Nb'(3\tilde{V}-1) = \frac{8a'}{27b'}\tilde{T}
+```
+
+```math
+\left(\frac{\tilde{p}}{3}+\frac{1}{\tilde{V}^{2}}\right)(3\tilde{V}-1) = \frac{8}{3}\tilde{T}
+```
+
+```math
+\left(\tilde{p}+\frac{3}{\tilde{V}^{2}}\right)(3\tilde{V}-1) = 8\tilde{T}
+```
+
+Critical temperature, pressure and volume depend on the molecular characteristics, by definition the critical point corresponds to when the scaled variables are equal to 1
+
+Through scaling, we can see universal behaviour, so once specific molecular effects are accounted for all gases behave the same
+
 ### Second Law
 
 Three equivalent statements:
@@ -593,3 +692,125 @@ This leads to two important relations
 ```math
 T = \left(\frac{\partial U}{\partial S}\right)_{V} \qquad p = -\left(\frac{\partial U}{\partial V}\right)_{S}
 ```
+
+### Joule expansion of an ideal gas
+
+Consider a sealed, thermally isolated container, one part contains an ideal gas at pressure $p_{i}$ and volume V\_{i}, the other part is evacuated. Remove the partition so that the gas flows into the evacuated region. This is an irreversible adiabatic change of state.
+
+![jouleexpansion](./pic/Joule.png)
+
+Entropy is a state function we just need to find a reversible path between the initial and final state
+
+![path](./pic/path.png)
+
+Since the gas is ideal the initial and final temperatures are the same, we can calculate the entropy change using a reversible isothermal path
+
+For both cases the change in entropy, $dS$ is the same, since $S$ is a state function, for an isothermal expansion
+
+```math
+\Delta S_{sys} = \frac{Q}{T}
+```
+
+Since $T$ is constant we need to determine the heat supplied along an isothermal path. Expansion is adiabatic and no work is done. From the fist law, $dU = 0$. This makes the heat supplied equal to the negative work done on the gas during the reversible expansion.
+
+```math
+Q = \int_{V_{i}}^{V_{f}}pdV
+```
+
+```math
+Q = nRT\int_{V_{i}}^{V^{f}} \frac{1}{V}dV = nRT ~\text{ln}\left(\frac{V_{f}}{V_{i}}\right) > 0
+```
+
+Hence,
+
+```math
+\Delta S_{sys} = nR~\text{ln}\left(\frac{V_{f}}{V_{i}}\right)>0
+```
+
+$\Delta S$ is independent of $T$ for the expansion of an ideal gas
+
+![comparison](./pic/comp.png)
+
+#### Irreversible Mixing
+
+Suppose instead of a vacuum, the other side is filled with a different ideal gas at the same temperature and pressure. Whent he the partition is removed, the gases mix. It is also an irreversible adiabatic change of state.
+
+Because the molecules do not interact we can think of this as two combined Joule expansions.
+
+Define the volume fraction of gas 1 by
+
+```math
+x = \frac{V_{1}}{V_{1}+V_{2}}
+```
+
+And for gas 2:
+
+```math
+\frac{V_{2}}{V_{1}+V_{2}} = 1-x
+```
+
+They are at the same $T$ and $p$, using ideal gas law:
+
+```math
+V_{1} = \frac{RT}{p}n_{1} \qquad V_{2} = \frac{RT}{p}n_{2}
+```
+
+Hence:
+
+```math
+x = \frac{n_{1}}{n_{1}+n_{2}} \qquad 1-x = \frac{n_{2}}{n_{1}+n_{2}}
+```
+
+If $n$ is the total number of moles $n_{1}+n_{2}$ then:
+
+```math
+n_{1} = xn \qquad n_{2}=(1-x)n
+```
+
+From the JE calculations:
+
+```math
+\Delta S_{1} = n_{1}R ~\text{ln} \left(\frac{V_i{f}}{V_{}}\right)
+```
+
+Since $V_{f} = V_{1} + V_{2}$ and $V_{i} = V_{i}$ then
+
+```math
+\frac{V_{f}}{V_{i}}=\frac{V_{1}+V_{2}}{V_{1}}=\frac{1}{x}
+```
+
+```math
+\Delta S_{1} = xnR ~\text{ln} \left(\frac{1}{x}\right) = -xnR ~\text{ln} x
+```
+
+Similarly,
+
+```math
+\Delta S_{2} = n_{2}R ~ \text{ln} \left(\frac{V_{f}}{V_{i}}\right)
+```
+
+```math
+(1-x)nR~\text{ln}\left(\frac{1}{1-x}\right) = -(1-x)nR~\text{ln}(1-x)
+```
+
+Hence,
+
+```math
+\Delta S = \Delta S_{1} + \Delta S_{2} = -nR [x ~\text{ln}x + (1-x)~\text{ln}(1-x)]
+```
+
+Since $x<1$ and $1-x<1$ then $\Delta S>0$ as required by the 2nd law
+
+#### Gibb's Paradox
+
+If:
+
+```math
+\Delta S = \Delta S_{1} + \Delta S_{2} = -nR [x ~\text{ln}x + (1-x)~\text{ln}(1-x)]
+```
+
+Then what would the change in entropy be if gas 2 were the same as gas 1
+
+#### Entropy Changes
+
+![entropysummary](./pic/sum.png)
