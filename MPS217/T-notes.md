@@ -573,7 +573,7 @@ dS = \frac{\bar dQ_{rev}}{T}
 
 Entropy is a function of state, it is an intrinsic property of a system, Entropy changes around a closed reversible cycle $=0$
 
-### Proof 3
+#### Proof 3
 
 Going from point $A$ to $B$ via two different paths representing reversible processes:
 
@@ -814,3 +814,572 @@ Then what would the change in entropy be if gas 2 were the same as gas 1
 #### Entropy Changes
 
 ![entropysummary](./pic/sum.png)
+
+## Macroscopic View of Thermodynamics
+
+Shake a box of 20 coins, look inside and see either H or T. Label them H or T, there are $2^{20}$ different possible states, Each is a microstate of the system of 20 coins. All microstates are equally likely.
+
+If not labeled then the state that the coins are is all we know. Say for example, '8 Heads and 12 Tails' is a macrostate of the system, these macrostates are not equally likely. There are 125970 microstates with 8H and 12T and 1 microstate with 20H.
+
+To count the number of microstates with 8H 12T, we can ask how many wats can we pick 8 coins out of 20, 20 choices for first, 19 for second...
+
+Total of:
+
+```math
+20\times 19\times 18\times ... \times 13 = \frac{20!}{12!} = 5.08 \times 10^{9}
+```
+
+> This assumes that is is important in which order we pick the 8 coins
+
+The number of ways we could have picked the same 8 coins is
+
+```math
+8\times 7\times ... \times 2\times 1 = 8!
+```
+
+So, the true number of ways to obtain 8H and 12 T is
+
+```math
+\frac{20!}{12!8!}
+```
+
+In general, the number of ways of selecting $k$ unlabelled objects from a set of $N$ is the binomial distribution
+
+```math
+W = \frac{N!}{(N-k)!k!}
+```
+
+### Stirling's approximation
+
+```math
+\text{ln}~ k! \approx k ~ \text{ln} ~k - k + \frac{1}{2} ~\text{ln}~(2\pi k)
+```
+
+Last term is usually small and neglected
+
+```math
+\text{ln}~ k! \approx k ~ \text{ln} ~k - k
+```
+
+### Entropy and No. of Microstates
+
+The entropy of an isolated system tends to a maximum at the equilibrium vs the most probable microstate has the greatest number of microstates. At very large $N$, the most probable macrostate is the observed/ equilibrium state.
+
+### Boltzmann Relation
+
+Consider 2 systems having entropies of $S_{1}$ and $S_{2}$ and the number of microstates of $W_{1}$ and $W_{2}$. What is the total entropy $S_{T}$ and the total number of microstates $W_{T}$
+
+Since entropy is:
+
+```math
+dS = \frac{dQ_{rev}}{T}
+```
+
+and the heat supplied is proportional to mass, then entropy must be extensive, so:
+
+```math
+S_{T} = S_{1} + S_{2}
+```
+
+For everyway of arranging system 1, there are $W_{2}$ ways of arranging system 2
+
+```math
+W_{T} = W_{1} \times W_{2}
+```
+
+Require that the state of maximum entropy corresponds to the most probable state. Hence the relation between $S$ and $W$ must satisfy
+
+1. $S_{T} = S_{1} + S_{2}$ and $W_{T} = W_{1}W_{2}$
+2. The maximum in $S_{T}$ corresponds to a maximum in $W_{T}$
+
+These 2 requirements are only satisfied if $S\propto \text{ln}~W$ which leads to Boltzmann relation
+
+```math
+S = k_{B}~\text{ln}~W
+```
+
+This is the foundation for predicting macroscopic behaviour based on microscopic principles
+
+### Joule Expansion in Microscopic View
+
+Need a microscopic model that allows us to count the no. of microstates
+
+Consider a lattice model for the gas with $M$ cubic lattice sites and $N$ atoms, Each site can only be occupied by at most one atom
+
+![microjoule](./pic/mjoule.png)
+
+Ask how many ways to distribute $N$ atoms amongst $M$ cubic lattice sites
+
+```math
+W = \frac{M!}{(M-N)!N!}
+```
+
+Entropy change from $x_{i}$ to $x_{f}$:
+
+```math
+\Delta S = S_{f} - S_{i} \approx Nk_{B}\left[\frac{x_{i}-x_{f}}{2}-\text{ln}~\frac{x_{f}}{x_{i}}\right]
+```
+
+#### Proof 4
+
+For a Lattice gas:
+
+Start with ways to place atoms in lattice sites, use Boltzmann relation.
+
+```math
+S = k_{B} \text{ln}~ \left[\frac{M!}{(M-N)!N!}\right]
+```
+
+Expand and use stirling approx
+
+```math
+S = k_{B}\left[M ~\text{ln}~\left(\frac{1}{1-N/m}\right) - N ~\text{ln}~\left(\frac{N}{M}\cdot\frac{1}{1-N/m}\right)\right]
+```
+
+Introduce $x=N/M$, frraction of lattice sites occupied by atoms/ molecules
+
+```math
+S = Nk_{B} \left[\left(1-\frac{1}{x}\right)~\text{ln}~(1-x)- \text{ln}~x\right]
+```
+
+Since we are building a model for a gas, then consider what happens for small $x$
+
+```math
+\text{ln}(1-x) = -x-\frac{x^{2}}{2}-...
+```
+
+Hence:
+
+```math
+S \approx Nk_{B}\left[\left(1-\frac{1}{x}\right)\left(-x - \frac{x^{2}}{2}\right) - \text{ln} ~x\right]
+```
+
+```math
+S \approx Nk_{B}\left[1 -\frac{x}{2}-\text{ln}~x\right]
+```
+
+Finally, the entropy change from the initial to the final state is $\Delta S = S_{f}-S_{i}$
+
+```math
+\Delta S = Nk_{B}\left[1 -\frac{x_{f}}{2}-\text{ln}~x_{f}\right] - Nk_{B}\left[1 -\frac{x_{i}}{2}-\text{ln}~x_{i}\right]
+```
+
+```math
+\Delta S = S_{f} - S_{i} \approx Nk_{B}\left[\frac{x_{i}-x_{f}}{2}-\text{ln}~\frac{x_{f}}{x_{i}}\right]
+```
+
+### Comparison to Micro
+
+If the volume of each lattice site is $v_{0}$ then
+
+```math
+x = \frac{Nv_{0}}{V}
+```
+
+Hence,
+
+```math
+\Delta S \approx Nk_{B} \left[\text{ln}~\frac{V_{f}}{V_{i}} - \frac{Nv_{0}}{2} \left(\frac{1}{V_{f}}-\frac{1}{V_{i}}\right)\right]
+```
+
+![mm](./pic/macromicro.png)
+
+#### Entropy Changes for JE of VdW gas
+
+For an ideal gas we were able to use the fact that $dU = 0$ But for a VdW gas this is not true as:
+
+### Free Energy
+
+The Free energy $F$ enables us to calculate the entropy with knowledge of the pressure
+
+```math
+F = U - TS
+```
+
+```math
+dF = dU - TdS - SdT
+```
+
+Using first law $dU = TdS - pdV$ then,
+
+```math
+dF =-pdV - SdT
+```
+
+if $dV = 0$ then
+
+```math
+S = - \left. \frac{\partial F}{\partial T} \right|_{V}
+```
+
+If $dT=0$ then
+
+```math
+p = - \left. \frac{\partial F}{\partial V} \right|_{T}
+```
+
+Therefore integrate $p$ with respect to $V$ at constant T
+
+```math
+F = -\int pdV
+```
+
+Find $S$ using:
+
+```math
+S = - \left. \frac{\partial F}{\partial T} \right|_{V}
+```
+
+Will have a constant of integration dependent on $T$, but the change in entropy along an isothermal path will not include this.
+
+For a lattice gas:
+
+```math
+\Delta S \approx Nk_{B} \left[ \text{ln}~\frac{V_{f}}{V_{i}} - \frac{Nv_{0}}{2} \left(\frac{1}{V_{f}}-\frac{1}{V_{i}}\right) \right]
+```
+
+For a VdW gas:
+
+```math
+\Delta S \approx Nk_{B} \left[ \text{ln}~\frac{V_{f}}{V_{i}} - NB' \left(\frac{1}{V_{f}}-\frac{1}{V_{i}}\right) \right]
+```
+
+## The Microcanonical Ensemble
+
+Energy is fixed, work is distributed but depends on the model for our system.
+
+The first law provides a link between an experimental observable $T$, the entropy, $S$, and the internal energy, $U$. If we construct a model to predict $S$ and $U$ in terms of some microscopic property and $T$.
+
+### The Temperature Dependence of the Density of Crystal Defects
+
+A defect requires an increase in energy, that energy penalty is the same for any atom that is displaced: $\epsilon$. Total internal energy is the energy per defect times the number of defects:
+
+```math
+U = N \epsilon
+```
+
+If the MCE has fixed energy, we already know $N$
+
+![latticedefect](./pic/lattice.png)
+
+That means that there is only one macrostate, the number of microstates corresponds to the number of different ways of having $N$ defects in $M$ total atoms:
+
+```math
+W = \frac{M!}{(M-N)!N!}
+```
+
+Using the internal energy and Boltzmann relation for entropy, we can find the number of defects as a function of temperature using:
+
+```math
+T = \left(\frac{\partial U}{\partial S}\right)_{V}
+```
+
+If there are $M$ possible sites and $N$ defects then we can calculate the entropy starting from:
+
+```math
+S = k_{B} \text{ln}~\frac{M!}{(M-N)!N!}
+```
+
+```math
+= k_{B}[\text{ln}~M! - \text{ln}~(M-N)! - \text{ln}~N!]
+```
+
+Use Stirling's approx:
+
+```math
+S \approx k_{B}[M~\text{ln}~M - M - (M-N)\text{ln}~(M-N) + (M-N) - \text{ln}~N + N]
+```
+
+```math
+= k_{B}[M~\text{ln}~M - (M-N)\text{ln}~(M-N)-N~\text{ln}~N]
+```
+
+Entropy is now a funciton of $N$, use chain rule
+
+```math
+T = \left(\frac{\partial U}{\partial S}\right)_{V} = \left(\frac{\partial U}{\partial N}\right)_{V} \left(\frac{\partial N}{\partial S}\right)_{V} = \frac{(\partial U / \partial N)_{V}}{(\partial S / \partial N)_{V}}
+```
+
+For the lattice, constant $V$ means constant $M$ lattice sites
+
+```math
+T = \frac{(\partial U / \partial N)_{M}}{(\partial S / \partial N)_{M}}
+```
+
+Using the expression for the internal energy,
+
+```math
+\left(\frac{\partial U}{\partial N}\right)_{M} = \frac{\partial (N \epsilon)}{\partial N} = \epsilon
+```
+
+Finding the derivative of the entropy yields
+
+```math
+\left(\frac{\partial S}{\partial N}\right)_{M} = k_{B} [1 + \text{ln}~(M-N) - 1 - \text{ln}~N]
+```
+
+```math
+k_{B} ~\text{ln}~\left(\frac{M-N}{N}\right)
+```
+
+Combine to find $T$:
+
+```math
+T = \frac{\epsilon}{k_{B} ~\text{ln}~\left(\frac{M-N}{N}\right)}
+```
+
+Rewriting to make $N/M$, the fraction of defective sites, the subject
+
+```math
+\frac{N}{M} = \frac{1}{1 + ~\text{exp}~(\epsilon/k_{B}T)}
+```
+
+The energy at which changes in a system occur most rapidly corresponds to:
+
+```math
+\frac{\epsilon}{k_{B}T} \approx 1
+```
+
+#### High and Low Temperatures
+
+As $T\rightarrow 0$, or when $k_{B}T \ll \epsilon$:
+
+```math
+\text{exp} ~\left(\frac{\epsilon}{k_{B}T}\right) \rightarrow \infty
+```
+
+```math
+\frac{N}{M} \rightarrow 0
+```
+
+So at low temperatures there are very few defects, highly ordered. Entropy has minimal effect as the energy cost of having a defect outweighs the entropy gain.
+
+As $T \rightarrow \infty$, or $\epsilon \ll k_{B}T$:
+
+```math
+\text{exp} ~\left(\frac{\epsilon}{k_{B}T}\right) \rightarrow 1
+```
+
+```math
+\frac{N}{M} \rightarrow \frac{1}{2}
+```
+
+At high temperatures, a site is equally likely to be occupied by an atom or a defect, highly disordered, energy penalty has minimal effect. Entropy dominates behaviour has the entropy gain outweighs increased energy.
+
+> Statistical physics is about working out the balance between these factors to determine equilibrium for given conditions
+
+#### Assumptions of the Model
+
+- Only counted number of ways choosing which $N$ atoms are defect atoms, each atom could have the choice of $M$ interstitial sitets
+- 2 contributions to entropy, No. of ways of choosing atoms to be defects, No. of ways that the defecft atoms can be placed i interstitial sites.
+
+It may not be reasonable to assume that two adjacent defects have the same energy penalty to two separated defects
+
+### Summary
+
+1. Define the parameter which characterizes the system
+2. Calculate the energy as a function of the parameter
+3. Calculate the entropy as a function of the parameter
+4. Relate temperature and the parameter
+
+## The Canonical Ensemble
+
+A system connected to a heat reservoir at constant temperature, volume, and number of particles. Total energy of microsystem + energy of reservoir is fixed:
+
+```math
+E_{0} = E_{R} + \epsilon_{i}
+```
+
+The energy of a given microstate, $i$, of the microsystem is:
+
+```math
+\epsilon_{i} \ll E_{R}
+```
+
+### The Boltzmann Factor
+
+The Boltzmann factor is the probability, $p_{i}$ of the microsystem being in microstate $i$ with energy $\epsilon_{i}$. Assume that this probability is proportional to the number of microstates of the reservoir $\Omega(E_{R})$ when it gives up an energy $\epsilon_{i}$ to the microsystem:
+
+```math
+p_{i} \propto \Omega(E_{R})
+```
+
+Assuming that the probability of a state $i$ is proportional to the number of ways associated with borrowing an energy $\epsilon_{i}$ from the reservoir
+
+```math
+p_{i} \propto \Omega(E_{0}- \epsilon_{i})
+```
+
+If all microstates of the resrvoir are equally likely. Since the energy of the reservoir is much greater than that of the system $\epsilon_{i} \ll E_{0}$, $E_{R}$, so we can expand the number of ways of distributing the energyin the reservoir about $\epsilon_{i}=0$
+
+```math
+\Omega(E_{0}- \epsilon_{i}) = \Omega_{R}(E_{0}) - \left. \epsilon_{i} \frac{\partial \Omega_{R}}{\partial E_{R}} \right|_{E_{0}} + \left. \frac{\epsilon_{i}^{2}}{2} \frac{\partial^{2} \Omega_{R}}{\partial E_{R}^{2}} \right|_{E_{0}} - \left. \frac{\epsilon_{i}^{3}}{3!} \frac{\partial^{3} \Omega_{R}}{\partial E_{R}^{3}} \right|_{E_{0}} + ...
+```
+
+Since the entropy is given by Boltzmann's relation, $S_{R} = k_{B}~\text{ln}~\Omega_{R}$, then $\Omega_{R} = ~\text{exp}(S_{R}/k_{B})$, so that:
+
+```math
+\frac{\partial \Omega_{R}}{\partial E_{R}} = \frac{\partial \Omega_{R}}{\partial S_{R}} \cdot \frac{\partial S_{R}}{\partial E_{R}}
+```
+
+```math
+= \frac{1}{k_{B}}~\text{exp}~\left(\frac{S_{R}}{k_{B}}\right)\frac{\partial S_{R}}{\partial E_{R}}
+```
+
+The thermodynamic relation from the first law that
+
+```math
+\frac{\partial S_{R}}{\partial E_{R}} = \frac{1}{T}
+```
+
+```math
+\frac{\partial \Omega_{R}}{\partial E_{R}} = \frac{1}{k_{B}}\Omega_{R} \frac{1}{T} = \frac{\Omega_{R}}{T}
+```
+
+Quadratic term can also be written as:
+
+```math
+\frac{\partial^{2} \Omega_{R}}{\partial E_{R}^{2}} = \frac{\partial}{\partial S_{R}} \cdot \frac{\partial \Omega_{R}}{\partial E_{R}} \cdot \frac{\partial S_{R}}{\partial E_{R}}
+```
+
+```math
+= \frac{\partial}{\partial S_{R}} \cdot \frac{\Omega_{R}}{k_{B}T} \cdot \frac{1}{T}
+```
+
+```math
+= \frac{\partial}{\partial S_{R}} \left(\frac{\text{exp}(S_{R}/k_{B})}{T^{2}}\right)
+```
+
+```math
+\frac{1}{k_{B}T^{2}} \cdot \frac{1}{k_{B}} ~\text{exp}(S_{R}/k_{B})
+```
+
+```math
+= \frac{1}{(k_{B}T)^{2}} \Omega_{R} \qquad \frac{\partial^{n} \Omega_{R}}{\partial E_{R}^{n}} = \frac{1}{(k_{B}T)^{n}} \Omega_{R}
+```
+
+Hence,
+
+```math
+\Omega_{n}(E_{0}-\epsilon_{i}) = \Omega_{R}(E_{0}) - \frac{\epsilon_{i}\Omega_{R}(E_{0})}{k_{b}T} + \frac{\epsilon^{2}\Omega_{R}(E_{0})}{2(k_{B}T)^{2}} - \frac{\epsilon^{3}\Omega_{R}(E_{0})}{3!(k_{B}T)^{3}}+...
+```
+
+```math
+= \Omega_{R}(E_{0}) \left(1 - \frac{\epsilon_{i}}{k_{B}T} + \frac{\epsilon_{i}^{2}}{2(k_{B}T)^{2}} - \frac{1}{3!}\left(\frac{\epsilon_{i}}{k_{B}T}\right)^{3}+...\right)
+```
+
+So,
+
+```math
+\Omega_{R}(E_{0}-\epsilon_{i}) = \Omega_{R}(E_{0})~\text{exp}~(-\epsilon_{i}/ k_{B}T) \equiv \Omega_{0}~\text{exp}(-\epsilon_{i}/ k_{B}T)
+```
+
+Finally,
+
+```math
+p_{i} \propto ~\text{exp}(-\epsilon_{i}/ k_{B}T)~
+```
+
+Normalise the probabilities
+
+```math
+p_{i} \propto ~\text{exp}\left(-\frac{\epsilon_{i}}{k_{B}T}\right) = \frac{1}{Z} ~\text{exp}\left(-\frac{\epsilon_{i}}{k_{B}T}\right)
+```
+
+### The Partition Function
+
+Normalisation of for the probility is given by the condition that:
+
+```math
+\sum_{\text{all possible microstates, }i} p_{i} = 1
+```
+
+Hence,
+
+```math
+Z = \sum_{i} \text{exp}\left(-\frac{\epsilon_{i}}{k_{B}T}\right)
+```
+
+Introduce $\beta$:
+
+```math
+\beta = \frac{1}{k_{B}T} \qquad Z = \sum_{i} \text{exp}\left(-\beta \epsilon_{i}\right)
+```
+
+#### Internal Energy
+
+In the canonical enemble, the energy can change. The average energy of the microsystem, $U$, would measure as:
+
+```math
+U = \sum_{i}~ \epsilon_{i} p_{i} = \sum_{i} \epsilon_{i} \frac{\text{exp}~(-\epsilon_{i}/k_{B}T)}{Z}
+```
+
+```math
+= \frac{1}{Z} \sum_{i} \epsilon_{i}~\text{exp}~(-\epsilon_{i}/k_{B}T) = \frac{1}{Z} \sum_{i} \epsilon_{i}~\text{exp}~(-\beta \epsilon_{i})
+```
+
+With $Z = \sum_{i} \text{exp}~(-\beta \epsilon_{i})$ then
+
+```math
+\frac{\partial Z}{\partial \beta} = \sum_{i}(\epsilon_{i}) ~\text{exp}~(-\beta \epsilon_{i}) = -ZU
+```
+
+```math
+U = -\frac{1}{Z}\frac{\partial Z}{\partial \beta} = -\frac{\partial ~\text{ln}~Z}{\partial \beta}
+```
+
+#### Specific Heat of a Microsystem
+
+```math
+C_{V} = \frac{\partial U}{\partial T} = \frac{\partial U}{\partial \beta} \cdot \frac{\partial \beta}{\partial T}
+```
+
+```math
+=-\frac{\partial^{2}~\text{ln}~Z}{\partial \beta^{2}} \cdot \left(- \frac{1}{k_{B}T^{2}}\right)
+```
+
+```math
+= \frac{1}{k_{B}T^{2}}\frac{\partial^{2} ~\text{ln}~Z}{\partial \beta^{2}}
+```
+
+#### Helmholtz Free Energy
+
+```math
+F = U - TS = -k_{B}T~\text{ln}~Z
+```
+
+#### Entropy with Partial Function
+
+```math
+S = -k_{B}\sum_{i}p_{i}~\text{ln}~p_{i}
+```
+
+### The Single Particle Partiton Function
+
+If the particles are independent of each other then we can just consider the single particle partition function. Independent meaning the energy of a given particle is not affected by the energy of any other particle. The SPPF is the summation in the partition function over all possible states that one particle can have, like an electron in a magnetic field.
+
+For both independent distinguishable and indistinguishable particles, we can write the partition in terms of the SPPF, $Z_{s}$
+
+For $M$ independent distinguishable particles, we use the exact result:
+
+```math
+Z_{M} = (Z_{S})^{M}
+```
+
+For $M$ independent indistinguishable particles, we can use the approximate result:
+
+```math
+Z_{M} = \frac{(Z_{S})^{M}}{M!}
+```
+
+For particles that exist in one of two states with eneries:
+
+```math
+\epsilon = \epsilon_{1} ~\text{or}~ \epsilon = \epsilon_{2}
+```
+
+The single particle partition function is
+
+```math
+Z_{S} = e^{-\beta \epsilon_{1}} + e^{-\beta \epsilon_{2}}
+```
