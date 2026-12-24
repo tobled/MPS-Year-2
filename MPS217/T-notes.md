@@ -1383,3 +1383,193 @@ The single particle partition function is
 ```math
 Z_{S} = e^{-\beta \epsilon_{1}} + e^{-\beta \epsilon_{2}}
 ```
+
+## The Einstein Solid
+
+### Dulong-Petit Law
+
+Consider $N$ atoms in a solid arranged on a cubic lattice, Each atom is connected to 6 others by a spring representing the interatomic potential, $3N$ springs in total
+
+Each spring has two degrees of freedom, vibrational speed and atomic separation. The kinetic energy and the potential energy are both quadratic in speed and separation. This gives $6N$ degrees of freedom, so expect $C_{V}=3Nk_{B}$, or $C_{V}=3NR$
+
+> Good approximation for many solids up to ~10% at high temperatures
+
+Equipartition predicts $C_{V}=3NR$ for a solid independent of temperature. Measured heat capacities of solids depend on temperature, at low temps the quantum effects become important
+
+The temperature dependence is common for many metals, data falls onto a universal curve when plotted against the Einstein temperature
+
+```math
+T_{E} = \frac{k_{B}T}{\hbar \omega}
+```
+
+Where $\omega$ is dependent on the type of atom
+
+### Einstein Solid - Atoms as Harmonic Oscillators
+
+Take a description of the energy between adjoining atoms like the Lennard-Jones potential, the vibrations about the equilibrium separation tends to be small. Approximate the potential as quadratic:
+
+```math
+V_{LJ} \approx ~\text{const.}~ + K(r-r_{0})^{2}
+```
+
+which is a harmonic potential with a spring constant
+
+```math
+K = \frac{36\epsilon}{r_{0}^{2}}
+```
+
+Assume each spring joining an atom to its neighbour is independent, a solid consisting of $N$ atoms is represented as $M=3N$ SHOs.
+
+Schrodinger's equation with a harmonic potential leads to:
+
+```math
+E_{n} = \hbar \omega \left(n+\frac{1}{2}\right) \qquad n = 0,1,2,...
+```
+
+$\omega = \sqrt{K/m}$ is the classical frequency for a HO of two masses $m$ joined by a spring with spring constant $K$
+
+### In the MCE
+
+> One quanta $= \hbar\omega$
+
+Our solid has a total of $q$ quanta of energy shared between $M=3N$ oscillators. At a fixed energy, $q$ is also fixed: how does $T$ vary with $q$?
+
+Internal energy: the $q$ quanta are in addition to the ground state energy, $\hbar \omega/ 2$, of each oscillator. Hence the total internal energy is:
+
+```math
+U = q\hbar \omega + < \hbar \omega / 2
+```
+
+Entropy: need to determine the number of ways of sharing the $q$ quanta amongst the $3N$ oscillators.
+
+Our quanta of energy are shared amongst $M =3N$ boxes each representing a HO:
+
+![box](./pic/box.png)
+
+#### Internal Energy of ES
+
+```math
+U = q\hbar \omega + \frac{M\hbar \omega}{2}
+```
+
+#### Entropy of ES
+
+$W$ = No. of ways of placing $M-1$ partitions in $M-1+q$ boxes
+
+```math
+W = \frac{(M-1+q)!}{(M-1)!q!}
+```
+
+```math
+S = k_{B}~\text{ln}~\left(\frac{(M-1+q)!}{(M-1)!q!}\right)
+```
+
+```math
+= k_{B}[\text{ln}~(M+q-1)! - ~\text{ln}~(M-1)! - ~\text{ln}~q!]
+```
+
+Use Stirling's approximation
+
+```math
+S = k_{B} [(M+q-1)~\text{ln}~(M+q-1) - (M-1)~\text{ln}~(M-1)-q~\text{ln}~q]
+```
+
+#### Predictions of the MCE for the ES
+
+Recall
+
+```math
+T = \left. \frac{\partial U}{\partial S}\right|_{V} = \left. \frac{\partial U}{\partial S}\right|_{M} = \left. \frac{\partial U}{\partial q}\right|_{M} / \left. \frac{\partial S}{\partial q}\right|_{M}
+```
+
+The internal energy is $U = q\hbar \omega + \frac{M\hbar \omega}{2}$. Hence,
+
+```math
+\left. \frac{\partial U}{\partial q}\right|_{M} = \hbar \omega
+```
+
+And
+
+```math
+\left. \frac{\partial S}{\partial q}\right|_{M} = k_{B}\left[~\text{ln}(M+q-1) + \frac{M+q-1}{M+q-1} - ~\text{ln}~q - \frac{q}{q}\right]
+```
+
+```math
+k_{B}[\text{ln}(M+q-1) - ~\text{ln}q]
+```
+
+```math
+k_{B} ~\text{ln}~\left(\frac{M+q-1}{q}\right)
+```
+
+If $M \gg 1$, then
+
+```math
+\left. \frac{\partial S}{\partial q}\right|_{M} = k_{B} ~\text{ln}\left(\frac{M+q}{q}\right)
+```
+
+```math
+T = \frac{\hbar \omega}{k_{B} ~\text{ln}\left(\frac{M+q}{q}\right)}
+```
+
+```math
+\text{ln}\left(\frac{M+q}{q}\right) = \frac{\hbar \omega}{k_{B}T}
+```
+
+```math
+\frac{M+q}{q} \implies \frac{M}{q} = e^{\hbar \omega/ k_{B}T}-1
+```
+
+```math
+\implies q = \frac{M}{e^{\hbar \omega/ k_{B}T}-1}
+```
+
+This is the number of quanta as a function of temperature.
+
+Since the internal energy is:
+
+```math
+U = \left(q+\frac{M}{2}\right)\hbar \omega
+```
+
+The internal energy is
+
+```math
+U = \left(\frac{1}{e^{\hbar \omega/ k_{B}T}-1} + \frac{1}{2}\right)M\hbar \omega
+```
+
+#### Heat Capacity for ES
+
+The Einstein model for a solid was very influencial in establishing quantum theory, it does deviate from data at low temperatures.
+
+### In the CE
+
+We model our solid as $3N$ harmonic oscillators, which we assume are independent of each other
+
+```math
+Z = (Z_{S})^{3N}
+```
+
+$Z_{S}$ is the partition function of a single oscillator
+
+#### For a Quantum HO
+
+There are an infinite number of single particle states since each oscillator has an energy:
+
+```math
+E_{n} = \left(n + \frac{1}{2}\right)\hbar \omega \qquad n=0,1,2,...
+```
+
+The partition is an infinite sum
+
+```math
+Z = \sum_{n=0}^{\infty} \text{exp}(-\beta E_{n})
+```
+
+#### Einstein Solid Partition Function
+
+The single particle partition function is
+
+```math
+Z_{S} = \frac{e^{-\frac{1}{2}\beta \hbar \omega}}{1- e^{-\beta \hbar \omega}}
+```
