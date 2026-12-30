@@ -217,7 +217,7 @@ F(k_{x}) = \frac{1}{\sqrt{2 \pi}} \int^{\infty}_{-\infty} f(x) e^{-ik_{x}x}dx
 ```
 
 ```math
-k_{x} = \frac{2 \pi \text{sin}\theta}{\lambda}
+k_{x} = \frac{2 \pi \sin\theta}{\lambda}
 ```
 
 ```math
@@ -227,7 +227,7 @@ k_{x} = \frac{2 \pi \text{sin}\theta}{\lambda}
 And for small angles:
 
 ```math
-\text{sin} \theta \approx \text{tan} \theta \approx \theta \approx \frac{x}{f} \; \text{or} \; \frac{x}{s}
+\sin \theta \approx \text{tan} \theta \approx \theta \approx \frac{x}{f} \; \text{or} \; \frac{x}{s}
 ```
 
 ![diffraction](./pic/dif.png)
@@ -239,19 +239,19 @@ $f$ is the distance to screen $L$ when a lens of focal length $f$ is used to cre
 1. Write down function $f(x)$ that describes the transmission of light through the screen - the aperture function
 2. Calculate the Fourier Transform of $f(x)$ to give $F(k_{x})$
 3. Calculate $|F(k_{x})|^{2}$
-4. Substitute in for $k_{x} = \frac{2 \pi \text{sin}\theta}{\lambda}$
-5. Replace $\text{sin}\theta with x/f or s/f$
+4. Substitute in for $k_{x} = \frac{2 \pi \sin\theta}{\lambda}$
+5. Replace $\sin\theta with x/f or s/f$
 
 ### Fraunhofer Example
 
 Consider diffraction by a long slit of width $w = 2a$, $f(x)$ is a top-hat function of the same width equal to $0$ where the screen does not transmit light and $1$ where it does.
 
 ```math
-F(k_{x}) = \frac{2a}{\sqrt{2 \pi}} \frac{\text{sin}(k_{x}a)}{k_{x}a}
+F(k_{x}) = \frac{2a}{\sqrt{2 \pi}} \frac{\sin(k_{x}a)}{k_{x}a}
 ```
 
 ```math
-|F(k_{x})|^{2} = \left(\frac{2a}{\sqrt{2 \pi}}\right)^{2} \left(\frac{\text{sin}(k_{x}a)}{k_{x}a}\right)^{2}
+|F(k_{x})|^{2} = \left(\frac{2a}{\sqrt{2 \pi}}\right)^{2} \left(\frac{\sin(k_{x}a)}{k_{x}a}\right)^{2}
 ```
 
 Prefactor is not important and can just be subbed as $I_{0}$ which gives the overall intensity of the diffraction
@@ -259,17 +259,17 @@ Prefactor is not important and can just be subbed as $I_{0}$ which gives the ove
 Use:
 
 ```math
-k_{x} = \frac{2 \pi \text{sin}\theta}{\lambda} \approx \frac{2 \pi \theta}{\lambda}
+k_{x} = \frac{2 \pi \sin\theta}{\lambda} \approx \frac{2 \pi \theta}{\lambda}
 ```
 
 ```math
-I(\theta) = I_{0}\left(\frac{\text{sin}(2 \pi a\theta)/ \lambda}{(2 \pi a\theta)/ \lambda}\right)^{2} = I_{0} \text{sinc}^{2}\left(\frac{2 \pi a\theta}{\lambda}\right)
+I(\theta) = I_{0}\left(\frac{\sin(2 \pi a\theta)/ \lambda}{(2 \pi a\theta)/ \lambda}\right)^{2} = I_{0} \text{sinc}^{2}\left(\frac{2 \pi a\theta}{\lambda}\right)
 ```
 
 If $\theta \approx x/s$
 
 ```math
-I(\theta) = I_{0}\left(\frac{\text{sin}(2 \pi ax)/ s \lambda}{(2 \pi ax)/s \lambda}\right)^{2} = I_{0} \text{sinc}^{2}\left(\frac{2 \pi ax}{s\lambda}\right)
+I(\theta) = I_{0}\left(\frac{\sin(2 \pi ax)/ s \lambda}{(2 \pi ax)/s \lambda}\right)^{2} = I_{0} \text{sinc}^{2}\left(\frac{2 \pi ax}{s\lambda}\right)
 ```
 
 With width of slit $w = 2a$
@@ -315,7 +315,7 @@ F(k_{x}, k_{y}) = \frac{1}{\sqrt{2 \pi}} \int^{\infty}_{-\infty} g(x) e^{-ik_{x}
 ```
 
 ```math
-I(x,y) = I_{0}\left(\frac{\text{sin}(2 \pi ax)/ s \lambda}{(2 \pi ax)/s \lambda}\right)^{2} \left(\frac{\text{sin}(2 \pi by)/ s \lambda}{(2 \pi by)/s \lambda}\right)^{2}
+I(x,y) = I_{0}\left(\frac{\sin(2 \pi ax)/ s \lambda}{(2 \pi ax)/s \lambda}\right)^{2} \left(\frac{\sin(2 \pi by)/ s \lambda}{(2 \pi by)/s \lambda}\right)^{2}
 ```
 
 ```math
@@ -339,13 +339,13 @@ F(k_{x}, k_{y}) = \frac{1}{\sqrt{2 \pi}}\frac{1}{\sqrt{2 \pi}} \int^{\infty}_{-\
 Instead, diffraction depends on a first order Bessel function $J_{1}()$ which has no easy analytical expression and so tables or a computer must be used for it to be viable. $D$ is the diameter of the aperture.
 
 ```math
-I(\theta) = I_{0} \left( \frac{2J_{1}(\pi D \text{sin}\theta / \lambda)}{\pi D \text{sin}\theta / \lambda} \right)^{2}
+I(\theta) = I_{0} \left( \frac{2J_{1}(\pi D \sin\theta / \lambda)}{\pi D \sin\theta / \lambda} \right)^{2}
 ```
 
 Diffraction for a circular aperture has a similar form to a thin slit, the first zeros of Bessel function occur for arguments $\approx \pm 1.22 \pi$ and the first zeros of sinc function occur at $\pm \pi$:
 
 ```math
-\pi D \text{sin} \theta /\lambda \approx \pm 1.22\pi \qquad \text{sin}\theta \approx \theta = \pm \frac{1.22\lambda}{D}
+\pi D \sin \theta /\lambda \approx \pm 1.22\pi \qquad \sin\theta \approx \theta = \pm \frac{1.22\lambda}{D}
 ```
 
 ```math
@@ -363,7 +363,7 @@ f(x) = \delta(x+d/2) + \delta(x-d/2)
 f(x) is an even function so we can use the cosine approach to find the Fourier transfomr
 
 ```math
-F(k_{x}) = \frac{2}{\sqrt{2\pi}} \text{cos}(k_{x}x)dx = \frac{2}{\sqrt{2\pi}} \text{cos}\left(\frac{k_{x}d}{2}\right)
+F(k_{x}) = \frac{2}{\sqrt{2\pi}} \cos(k_{x}x)dx = \frac{2}{\sqrt{2\pi}} \cos\left(\frac{k_{x}d}{2}\right)
 ```
 
 With approximation:
@@ -373,7 +373,7 @@ k_{x} \approx \frac{2 \pi \theta}{\lambda} \approx \frac{2\pi x}{\lambda f}
 ```
 
 ```math
-I(x) = I_{0} \text{cos}^{2} \left(\frac{2 \pi x}{\lambda f} \frac{d}{2}\right) = I_{0} \text{cos}^{2} \left(\frac{\pi x d}{\lambda f}\right)
+I(x) = I_{0} \cos^{2} \left(\frac{2 \pi x}{\lambda f} \frac{d}{2}\right) = I_{0} \cos^{2} \left(\frac{\pi x d}{\lambda f}\right)
 ```
 
 This leads to periodic bright and dark fringe regions. First fringe is at $x=0$ are the following ones are when the argument of the diffraction equation equals $\pm \pi$
@@ -399,11 +399,11 @@ F(k_{x}) = \sqrt{2\pi} G(k_{x}) H(k_{x})
 ```
 
 ```math
-G(k_{x}) = \frac{2}{\sqrt{2\pi}} \text{cos}\left(\frac{k_{x}d}{2}\right) \qquad H(k_{x}) = \frac{2(w/2)}{\sqrt{2 \pi}}\frac{\text{sin}(k_{x}w/2)}{(k_{x}w/2)}
+G(k_{x}) = \frac{2}{\sqrt{2\pi}} \cos\left(\frac{k_{x}d}{2}\right) \qquad H(k_{x}) = \frac{2(w/2)}{\sqrt{2 \pi}}\frac{\sin(k_{x}w/2)}{(k_{x}w/2)}
 ```
 
 ```math
-F(k_{x}) = \frac{2w}{\sqrt{2 \pi}} \text{cos}\left(\frac{k_{x}d}{2}\right) \frac{\text{sin}(k_{x}w/2)}{(k_{x}w/2)}
+F(k_{x}) = \frac{2w}{\sqrt{2 \pi}} \cos\left(\frac{k_{x}d}{2}\right) \frac{\sin(k_{x}w/2)}{(k_{x}w/2)}
 ```
 
 Square and sub in $k_{x}$ and $I_{0}$ prefactor:
@@ -413,7 +413,7 @@ Square and sub in $k_{x}$ and $I_{0}$ prefactor:
 > ```
 
 ```math
-I(x) = I_{0} \text{sinc}^{2} \left( \frac{\pi w}{f \lambda} x \right) \text{cos}^{2} \left( \frac{\pi d}{f \lambda} x \right)
+I(x) = I_{0} \text{sinc}^{2} \left( \frac{\pi w}{f \lambda} x \right) \cos^{2} \left( \frac{\pi d}{f \lambda} x \right)
 ```
 
 The sinc term refers to diffraction by a single slit and the cos term is the diffraction interference by two bery narrow slits
@@ -455,17 +455,17 @@ Use exponential sine:
 ```
 
 ```math
-S = e^{-ik_{x}(N-1)/2} \frac{\text{sin}(k_{x}dN/2)}{\text{sin}(k_{x}d/2)}
+S = e^{-ik_{x}(N-1)/2} \frac{\sin(k_{x}dN/2)}{\sin(k_{x}d/2)}
 ```
 
 ```math
-G(k_{x}) = \frac{1}{\sqrt{2\pi}} e^{-ik_{x}(N-1)/2} \frac{\text{sin}(k_{x}dN/2)}{\text{sin}(k_{x}d/2)}
+G(k_{x}) = \frac{1}{\sqrt{2\pi}} e^{-ik_{x}(N-1)/2} \frac{\sin(k_{x}dN/2)}{\sin(k_{x}d/2)}
 ```
 
 Using $k_{x}$ substituion and removing complex part on squaring:
 
 ```math
-I(x) = I_{0} \text{sinc}^{2} \left(\frac{\pi w}{\lambda f} x\right)\left(\frac{\text{sin}\left(\frac{Nd\pi}{\lambda f} x\right)}{\text{sin}\left(\frac{d\pi}{\lambda f} x\right)}\right)^{2}
+I(x) = I_{0} \text{sinc}^{2} \left(\frac{\pi w}{\lambda f} x\right)\left(\frac{\sin\left(\frac{Nd\pi}{\lambda f} x\right)}{\sin\left(\frac{d\pi}{\lambda f} x\right)}\right)^{2}
 ```
 
 Series of intense maxima seperated by $N-2$ weaker maxima - relative intensity increase with increasing N
@@ -473,13 +473,13 @@ Series of intense maxima seperated by $N-2$ weaker maxima - relative intensity i
 Intense maxima occur when denominator term is zero
 
 ```math
-\text{sin}\left(\frac{d\pi}{\lambda f} x\right) = 0 \qquad \rightarrow \qquad \frac{d\pi}{\lambda f} x = n \pi
+\sin\left(\frac{d\pi}{\lambda f} x\right) = 0 \qquad \rightarrow \qquad \frac{d\pi}{\lambda f} x = n \pi
 ```
 
-Using $\frac{x}{f} = \text{sin} \theta$:
+Using $\frac{x}{f} = \sin \theta$:
 
 ```math
-\frac{d\pi}{\lambda} \text{sin}\theta = n\pi \qquad \rightarrow \qquad d \text{sin} \theta = n \lambda \qquad \text{for} \; n = 0, \pm 1, \pm 2, ...
+\frac{d\pi}{\lambda} \sin\theta = n\pi \qquad \rightarrow \qquad d \sin \theta = n \lambda \qquad \text{for} \; n = 0, \pm 1, \pm 2, ...
 ```
 
 > Find where weak maxima are when denominator function $ =1$
@@ -487,7 +487,7 @@ Using $\frac{x}{f} = \text{sin} \theta$:
 Width between two main maxima interms of diffraction angle $\theta$, derivation not necessary:
 
 ```math
-\Delta \theta = \frac{\lambda}{d \pi \text{cos}\theta} \frac{2 \pi}{N}
+\Delta \theta = \frac{\lambda}{d \pi \cos\theta} \frac{2 \pi}{N}
 ```
 
 ### Spectral Resolution
@@ -503,31 +503,31 @@ Resolution is just possible when the maxima of one wavelength coincides with the
 For two wavelengths $\lambda$ and $\lambda + \Delta \lambda$
 
 ```math
-d \text{sin} (\theta) = n \lambda \qquad d \text{sin} (\theta + \Delta \theta) = n (\lambda + \Delta \lambda)
+d \sin (\theta) = n \lambda \qquad d \sin (\theta + \Delta \theta) = n (\lambda + \Delta \lambda)
 ```
 
 Expand second using addition formula
 
 ```math
-d(\text{sin} \theta \text{cos}(\Delta \theta) + \text{cos} \theta \text{sin}(\Delta \theta)) = n \lambda + n \Delta \lambda
+d(\sin \theta \cos(\Delta \theta) + \cos \theta \sin(\Delta \theta)) = n \lambda + n \Delta \lambda
 ```
 
-Assume small angle so $\text{cos}(\Delta \theta) = 1$ and $\text{sin}(\Delta \theta) = \Delta \theta$:
+Assume small angle so $\cos(\Delta \theta) = 1$ and $\sin(\Delta \theta) = \Delta \theta$:
 
 ```math
-d(\text{sin} \theta + \text{cos} \theta \Delta \theta) = n \lambda + n \Delta \lambda
+d(\sin \theta + \cos \theta \Delta \theta) = n \lambda + n \Delta \lambda
 ```
 
-And $d \text{sin} \theta = n \lambda$:
+And $d \sin \theta = n \lambda$:
 
 ```math
-d \text{cos}\theta \Delta \theta = n\Delta \lambda
+d \cos\theta \Delta \theta = n\Delta \lambda
 ```
 
-$\Delta \theta$ can be no smaller than the RC so no smaller than the seperation between a principle maxima and first minima. If the width of a main maxima is $\Delta \theta = \frac{\lambda}{d \pi \text{cos}\theta} \frac{2 \pi}{N}$ then the seperation needed is half $\Delta \theta = \frac{\lambda}{d \pi \text{cos}\theta} \frac{ \pi}{N}$
+$\Delta \theta$ can be no smaller than the RC so no smaller than the seperation between a principle maxima and first minima. If the width of a main maxima is $\Delta \theta = \frac{\lambda}{d \pi \cos\theta} \frac{2 \pi}{N}$ then the seperation needed is half $\Delta \theta = \frac{\lambda}{d \pi \cos\theta} \frac{ \pi}{N}$
 
 ```math
-d \text{cos}\theta \frac{\lambda}{d \pi \text{cos}\theta} \frac{ \pi}{N} = n\Delta \lambda
+d \cos\theta \frac{\lambda}{d \pi \cos\theta} \frac{ \pi}{N} = n\Delta \lambda
 ```
 
 ```math

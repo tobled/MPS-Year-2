@@ -39,7 +39,7 @@ An equation is linear if the highest power of the dependent variable or any of i
 A non-linear equation contains higher powers:
 
 ```math
-\frac{dy}{dx} = \, \text{sin} \, y
+\frac{dy}{dx} = \, \sin \, y
 ```
 
 This is also non linear because of the taylor expansion that has higher powers of increasing $y$
@@ -155,7 +155,7 @@ x(t) = (A + Bx)e^{mt} \qquad m=m_{1}=m_{2}
 #### Complex Roots
 
 ```math
-x(t) = e^{\alpha t}(A' \, \text{cos} \,(\beta t) + B' \, \text{sin} \,(\beta t)) \qquad m = \alpha \pm i\beta
+x(t) = e^{\alpha t}(A' \, \cos \,(\beta t) + B' \, \sin \,(\beta t)) \qquad m = \alpha \pm i\beta
 ```
 
 ## Boundary Conditions
@@ -179,7 +179,7 @@ x = x_{c}+x_{p}
 For Example:
 
 ```math
-\frac{d^{2}x}{dt^{2}}+4x =  \, \text{sin} \,t
+\frac{d^{2}x}{dt^{2}}+4x =  \, \sin \,t
 ```
 
 Find Auxiliary
@@ -191,25 +191,25 @@ m^{2}+4=0
 We find that $m=\pm 2i$, so the complementary function is
 
 ```math
-x_{c}(t) = A \, \text{sin} \,2t + B \, \text{cos} \,2t
+x_{c}(t) = A \, \sin \,2t + B \, \cos \,2t
 ```
 
 Particular integral takes the form:
 
 ```math
-x_{p} = a \, \text{cos} \, t + b \, \text{sin} \, t
+x_{p} = a \, \cos \, t + b \, \sin \, t
 ```
 
 Differentiate:
 
 ```math
-\frac{dx_{p}}{dt} = -a  \, \text{sin} \, t + b  \, \text{cos} \, t \qquad \frac{d^{2}x}{dt^{2}} = -a \, \text{cos} \, t - b \, \text{sin} \, t
+\frac{dx_{p}}{dt} = -a  \, \sin \, t + b  \, \cos \, t \qquad \frac{d^{2}x}{dt^{2}} = -a \, \cos \, t - b \, \sin \, t
 ```
 
 Substitute into the DE:
 
 ```math
-(-a  \, \text{cos} \,t - b \, \text{sin} \,t)+4(a \, \text{cos} \,t + b \, \text{sin} \, t) =  \text{sin} \,t
+(-a  \, \cos \,t - b \, \sin \,t)+4(a \, \cos \,t + b \, \sin \, t) =  \sin \,t
 ```
 
 Compare coefficients:
@@ -219,13 +219,13 @@ Compare coefficients:
 ```
 
 ```math
-x_{p}=\frac{1}{3} \, \text{sin} \, t
+x_{p}=\frac{1}{3} \, \sin \, t
 ```
 
 The full solution is now
 
 ```math
-x(t) = x_{c}(t) + x_{p}(t) = A \,\text{sin}\, 2t + B \,\text{cos}\, 2t + \frac{1}{3} \, \text{sin} \, t
+x(t) = x_{c}(t) + x_{p}(t) = A \,\sin\, 2t + B \,\cos\, 2t + \frac{1}{3} \, \sin \, t
 ```
 
 #### Complex case
@@ -327,12 +327,12 @@ Therefore N must be negative, let $N = -k^{2}$:
 With general solution:
 
 ```math
-X(x) = A\text{cos}kx + B\text{sin}kx
+X(x) = A\cos kx + B\sin kx
 ```
 
-Use the boundary conditions $X(0) = A \rightarrow A = 0$ and $X(L) = B \text{sin}(kL)$.
+Use the boundary conditions $X(0) = A \rightarrow A = 0$ and $X(L) = B \sin(kL)$.
 
-$B \neq 0$ as that would be the trivial solution so $\text{sin}(kL) = 0$ giving:
+$B \neq 0$ as that would be the trivial solution so $\sin(kL) = 0$ giving:
 
 ```math
 k = k_{n} = \frac{n\pi}{L}
@@ -341,7 +341,7 @@ k = k_{n} = \frac{n\pi}{L}
 Where $n$ is any integer but 0
 
 ```math
-X_{n}(x) = B_{n} \text{sin} \left(\frac{n\pi x}{L}\right) \qquad \text{for} \; n = 1,2,3,...
+X_{n}(x) = B_{n} \sin \left(\frac{n\pi x}{L}\right) \qquad \text{for} \; n = 1,2,3,...
 ```
 
 With values of $k$ and now $N$
@@ -353,13 +353,13 @@ With values of $k$ and now $N$
 This has the form of a harmonic oscillator as well so:
 
 ```math
-T_{n}(t) = C_{n}\text{sin}(\omega_{n}t) + D_{n}\text{cos}(\omega_{n}t) \qquad \text{or} \qquad C_{n}\text{cos}(\omega_{n}t + \phi_{n})
+T_{n}(t) = C_{n}\sin(\omega_{n}t) + D_{n}\cos(\omega_{n}t) \qquad \text{or} \qquad C_{n}\cos(\omega_{n}t + \phi_{n})
 ```
 
 More constraints are necessary to solve further, that being, initial conditions
 
 ```math
-u_{n}(x,t) = X_{n}(x)T_{n}(t) = B_{n} \text{sin} (k_{x}x) \text{cos}(\omega_{n}t + \phi_{n}) = B_{n} \text{sin} \left(\frac{n\pi x}{L}\right) \text{cos}\left(\frac{n\pi ct}{L} + \phi_{n}\right)
+u_{n}(x,t) = X_{n}(x)T_{n}(t) = B_{n} \sin (k_{x}x) \cos(\omega_{n}t + \phi_{n}) = B_{n} \sin \left(\frac{n\pi x}{L}\right) \cos\left(\frac{n\pi ct}{L} + \phi_{n}\right)
 ```
 
 These solutions desscribe the fundamental and harmonics of the standing waves on a string.
@@ -375,7 +375,7 @@ Use the superposition principle to form the most general solution that satisfies
 Thus, any linear combiation of our sstanding wave solutions will also be a solution to the wave equation, satisfying the same boundary conditions:
 
 ```math
-u(x,t) = \sum^{\infty}_{n=1} B_{n} \text{sin} \left(\frac{n\pi x}{L}\right) \text{cos}\left(\frac{n\pi ct}{L} + \phi_{n}\right)
+u(x,t) = \sum^{\infty}_{n=1} B_{n} \sin \left(\frac{n\pi x}{L}\right) \cos\left(\frac{n\pi ct}{L} + \phi_{n}\right)
 ```
 
 > This form is no longer separable in the form $u(x,t) = X(x)T(t)$
@@ -397,23 +397,23 @@ $$
 Calculating the velocity:
 
 ```math
-\frac{\partial u}{\partial t} = \sum^{\infty}_{n=1} -B_{n} \frac{n\pi c}{L} \text{sin} \left(\frac{n\pi x}{L}\right) \text{sin}\left(\frac{n\pi ct}{L} + \phi_{n}\right)
+\frac{\partial u}{\partial t} = \sum^{\infty}_{n=1} -B_{n} \frac{n\pi c}{L} \sin \left(\frac{n\pi x}{L}\right) \sin\left(\frac{n\pi ct}{L} + \phi_{n}\right)
 ```
 
 For velocity to be zero everywhere at $t=0$, $\phi_{n} = 0$
 
 ```math
-u(x,t) = \sum^{\infty}_{n=1} B_{n} \text{sin} \left(\frac{n\pi x}{L}\right) \text{cos}\left(\frac{n\pi ct}{L}\right)
+u(x,t) = \sum^{\infty}_{n=1} B_{n} \sin \left(\frac{n\pi x}{L}\right) \cos\left(\frac{n\pi ct}{L}\right)
 ```
 
 ```math
-u(x,0) = \sum^{\infty}_{n=1} B_{n} \text{sin} \left(\frac{n\pi x}{L}\right)
+u(x,0) = \sum^{\infty}_{n=1} B_{n} \sin \left(\frac{n\pi x}{L}\right)
 ```
 
 This is close to a Fourier series, more specifically, a half-range sine Fourier series, hence, we can use the same expansions to calculate our $B_{n}$:
 
 ```math
-B_{n} = \frac{2}{L} \int_{0}^{L} f(x) \text{sin} \left(\frac{n\pi x}{L}\right) dx
+B_{n} = \frac{2}{L} \int_{0}^{L} f(x) \sin \left(\frac{n\pi x}{L}\right) dx
 ```
 
 This calculates as:
@@ -447,33 +447,33 @@ $$
 Another possibility would be to have 0 displacement, $u(x, 0 )=0$ but some initial velocity profile $v(x,0)=f(x)$. We could hit the string with a hammer, as in a piano. We start from the GS:
 
 ```math
-u(x,t) = \sum^{\infty}_{n=1} B_{n} \text{sin} \left(\frac{n\pi x}{L}\right) \text{cos}\left(\frac{n\pi ct}{L} + \phi_{n}\right)
+u(x,t) = \sum^{\infty}_{n=1} B_{n} \sin \left(\frac{n\pi x}{L}\right) \cos\left(\frac{n\pi ct}{L} + \phi_{n}\right)
 ```
 
 ```math
-u(x,0) = \sum^{\infty}_{n=1} B_{n} \text{sin} \left(\frac{n\pi x}{L}\right) \text{cos}\left(\phi_{n}\right)
+u(x,0) = \sum^{\infty}_{n=1} B_{n} \sin \left(\frac{n\pi x}{L}\right) \cos\left(\phi_{n}\right)
 ```
 
 We can make $u(x,0)=0$ by making all $\phi_{n}=-\pi/2$.
 
-> Remembering that $\text{cos}(\theta-\pi/2) = \text{sin} \theta$.
+> Remembering that $\cos(\theta-\pi/2) = \sin \theta$.
 
 ```math
-u(x,t) = \sum^{\infty}_{n=1} B_{n} \text{sin} \left(\frac{n\pi x}{L}\right) \text{sin}\left(\frac{n\pi ct}{L}\right)
+u(x,t) = \sum^{\infty}_{n=1} B_{n} \sin \left(\frac{n\pi x}{L}\right) \sin\left(\frac{n\pi ct}{L}\right)
 ```
 
-> We could also write GS for $T(t)$ as $\text{sin} (\omega_{n}t + \phi_{n})$ and chosen $\phi_{n} = 0$
+> We could also write GS for $T(t)$ as $\sin (\omega_{n}t + \phi_{n})$ and chosen $\phi_{n} = 0$
 
 Differentiate to find velocity
 
 ```math
-v(x,t) = \sum^{\infty}_{n=1} B_{n} \left(\frac{n\pi c}{L}\right) \text{sin} \left(\frac{n\pi x}{L}\right) \text{cos}\left(\frac{n\pi ct}{L}\right)
+v(x,t) = \sum^{\infty}_{n=1} B_{n} \left(\frac{n\pi c}{L}\right) \sin \left(\frac{n\pi x}{L}\right) \cos\left(\frac{n\pi ct}{L}\right)
 ```
 
 Let $t=0$, $v(x,0) = f(x)$
 
 ```math
-v(x,t) = \sum^{\infty}_{n=1} B_{n} \left(\frac{n\pi c}{L}\right) \text{sin} \left(\frac{n\pi x}{L}\right) = f(x) = \sum^{\infty}_{n=1} b_{n} \text{sin} \left(\frac{n\pi x}{L}\right)
+v(x,t) = \sum^{\infty}_{n=1} B_{n} \left(\frac{n\pi c}{L}\right) \sin \left(\frac{n\pi x}{L}\right) = f(x) = \sum^{\infty}_{n=1} b_{n} \sin \left(\frac{n\pi x}{L}\right)
 ```
 
 Where $b_{n}$ are the coefficients in the galf-range sine series for $f(x)$, Equating the coefficients, we see that the $B_{n}$ we require to complete the solution to $u(x,t)$ are
@@ -491,19 +491,19 @@ The $\partial u/ \partial x = 0$ BC applies for sound waves at the open end of a
 Separation of variables is exactly the same as before:
 
 ```math
-X(x) = A\text{cos}kx + B\text{sin}kx
+X(x) = A\cos kx + B\sin kx
 ```
 
 We require $dX/ dx = 0$ for $x=0$ and $x=L$, so differentiate
 
 ```math
-\frac{dX}{dx} = - Ak ~\text{sin}~ kx + Bk ~\text{cos}~ kx
+\frac{dX}{dx} = - Ak \sin kx + Bk \cos kx
 ```
 
-If $x=0$, we get $Bk$, so $B=0$. For $x=L$, we require $-Ak Ak ~\text{sin}~ kL=0$. So for non-trivial, $\text{sin}~ kL=0$ and $kL=n\pi$:
+If $x=0$, we get $Bk$, so $B=0$. For $x=L$, we require $-Ak Ak \sin kL=0$. So for non-trivial, $\sin~ kL=0$ and $kL=n\pi$:
 
 ```math
-X(x) = A ~\text{cos}~ \left(\frac{n\pi x}{L}\right) \qquad n=0,1,2,...
+X(x) = A \cos \left(\frac{n\pi x}{L}\right) \qquad n=0,1,2,...
 ```
 
 > Do not omit $n=0$ as it gives non-trivial $X(0) = A$, constant displacement, which makes sense if the gradient is fixed, then displacing the whole rod/ string still satisfies the conditions.
@@ -525,7 +525,7 @@ Having found the values of $k$, solve $T(t)$,
 For $n>0$, the solutions are identical to previous:
 
 ```math
-T_{n}(t) = C_{n}~\text{cos}~(\omega_{n}t+\phi_{n}) = C_{n}~\text{cos}\left(\frac{n\pi ct}{L}t+\phi_{n}\right)
+T_{n}(t) = C_{n}\cos(\omega_{n}t+\phi_{n}) = C_{n}\cos\left(\frac{n\pi ct}{L}t+\phi_{n}\right)
 ```
 
 Again, the $n=0$ GS is different:
@@ -537,7 +537,7 @@ T_{0}(t) = A_{0} + B_{0}t
 Assemble the full GS from the separable solutions with the superposition principle
 
 ```math
-u(x,t) = A_{0} + B_{0}t + X(x)T(t) = A_{0} + B_{0}t + \sum_{n=1}^{\infty} A_{n} ~\text{cos}\left(\frac{n\pi x}{L}\right)\text{cos}\left(\frac{n\pi ct}{L}t+\phi_{n}\right)
+u(x,t) = A_{0} + B_{0}t + X(x)T(t) = A_{0} + B_{0}t + \sum_{n=1}^{\infty} A_{n} \cos\left(\frac{n\pi x}{L}\right)\cos\left(\frac{n\pi ct}{L}t+\phi_{n}\right)
 ```
 
 The Fourier series will be a half-range cosine series
@@ -563,25 +563,25 @@ Separation of variables is similar, $u(\theta,t)=H(\theta)T(t)$
 GS for $H$:
 
 ```math
-H(\theta) = A~\text{cos}~(k\theta + \phi)
+H(\theta) = A\cos(k\theta + \phi)
 ```
 
 BC where $H(0) = H(2\pi)$:
 
 ```math
-H(0) = A ~\text{cos}~ \theta = H(2\pi) = A~\text{cos}~ (2\pi k + \phi ) \qquad n = 0,1,2,...
+H(0) = A \cos \theta = H(2\pi) = A\cos (2\pi k + \phi ) \qquad n = 0,1,2,...
 ```
 
 $n=0$ is fine here, BCs are satisfied for any values of $A$ and $\phi$
 
 ```math
-H_{n}(\theta) = A_{n} ~\text{cos}~(n\theta + \phi_{n}) = A_{n}' ~\text{cos}~n\theta + B_{n}'~\text{sin}~n\theta
+H_{n}(\theta) = A_{n} \cos(n\theta + \phi_{n}) = A_{n}' \cos n\theta + B_{n}'\sin n\theta
 ```
 
 Second form may be more useful for FS, solving T(t) gives the same but with $\omega_{n}=nc/a$. GS is now:
 
 ```math
-u(\theta, t) = A_{0}' + \sum_{n=1}^{\infty}(A_{n}' ~\text{cos}~n\theta + B_{n}'~\text{sin}~n\theta)~\text{cos}\left(\frac{nct}{a} + \phi_{n}\right)
+u(\theta, t) = A_{0}' + \sum_{n=1}^{\infty}(A_{n}' \cos n\theta + B_{n}'\sin n\theta)\cos\left(\frac{nct}{a} + \phi_{n}\right)
 ```
 
 Full range FS needed to solve.
@@ -613,7 +613,7 @@ This can only happen if they are equal to a constant
 $X$ equation is the same as for undamped:
 
 ```math
-X_{n}(x) = B_{n}~\text{sin}\left(\frac{n\pi x}{L}\right) = B_{n}~\text{sin}~(k_{n}x) \qquad n = 1,2,...
+X_{n}(x) = B_{n}\sin\left(\frac{n\pi x}{L}\right) = B_{n}\sin(k_{n}x) \qquad n = 1,2,...
 ```
 
 Solve with standard homogeneous method with constant coefficients (auxiliary)
@@ -631,13 +631,13 @@ m = -\kappa\pm\sqrt{\kappa^{2}-c^{2}k_{n}^{2}}
 Consider the case that the argument of the square root is negative, then all modes of the system are underdamped, we can write $m = -\kappa \pm i\omega_{n}$ where $\omega_{n}^{2} = c^{2}k_{n}^{2} - \kappa^{2}$. GS is now:
 
 ```math
-T_{n}(t) = C_{n}e^{-\kappa t} ~\text{cos}~ (\omega_{n}t+\phi_{n})
+T_{n}(t) = C_{n}e^{-\kappa t} \cos (\omega_{n}t+\phi_{n})
 ```
 
 Full GS:
 
 ```math
-u(x,t) = e^{-\kappa t} \sum_{n=1}^{\infty}B_{n}~\text{sin}\left(\frac{n\pi x}{L}\right)\text{cos}~(\omega_{n}t + \phi_{n})
+u(x,t) = e^{-\kappa t} \sum_{n=1}^{\infty}B_{n}\sin\left(\frac{n\pi x}{L}\right)\cos~(\omega_{n}t + \phi_{n})
 ```
 
 The damping causes the amplitud e of the motion to decay and the frequencies $\omega_{n}$ are modified
@@ -677,7 +677,7 @@ Intitial condition $T(x,0)=f(x)$, BCs $T(0,t)=0=T(L,t)$. Separate through $T(x,t
 ```
 
 ```math
-\frac{d^{2}X}{dx^{2}} = -k^{2}X \quad \implies \quad X(x) = A~\text{cos}~kx + B~\text{sin}~kx
+\frac{d^{2}X}{dx^{2}} = -k^{2}X \quad \implies \quad X(x) = A\cos kx + B\sin kx
 ```
 
 ```math
@@ -687,35 +687,35 @@ Intitial condition $T(x,0)=f(x)$, BCs $T(0,t)=0=T(L,t)$. Separate through $T(x,t
 With $X(0)=0=X(L)$ and $A=0$, $k=n\pi/ L$
 
 ```math
-T_{n}(x,t) = X(x)\theta(t) = B_{n}~\text{sin}\left(\frac{n\pi x}{L}\right)e^{-t/\tau_{n}} \qquad \tau_{n} = \frac{1}{h^{2}k^{2}}=\left(\frac{L}{n\pi h}\right)^{2}
+T_{n}(x,t) = X(x)\theta(t) = B_{n}\sin\left(\frac{n\pi x}{L}\right)e^{-t/\tau_{n}} \qquad \tau_{n} = \frac{1}{h^{2}k^{2}}=\left(\frac{L}{n\pi h}\right)^{2}
 ```
 
 By superposition
 
 ```math
-T(x,t) = \sum_{n} T_{n}(x,t) = \sum_{n} B_{n}~\text{sin}\left(\frac{n\pi x}{L}\right)e^{-t/\tau_{n}}
+T(x,t) = \sum_{n} T_{n}(x,t) = \sum_{n} B_{n}\sin\left(\frac{n\pi x}{L}\right)e^{-t/\tau_{n}}
 ```
 
 This solution satisfies the diffusion equation and the BCs at either end of the bar. Next is to satisfy the IC $T(x,0)=f(x)$. Let $t=0$:
 
 ```math
-T(x,0) = \sum_{n} B_{n}~\text{sin}\left(\frac{n\pi x}{L}\right) = f(x)
+T(x,0) = \sum_{n} B_{n}\sin\left(\frac{n\pi x}{L}\right) = f(x)
 ```
 
 Find the half-ranged FS for a sine wave
 
 ```math
-B_{n} = \frac{2}{L} \int_{0}^{L}dx~f(x)~\text{sin}~\left(\frac{n\pi x}{L}\right)
+B_{n} = \frac{2}{L} \int_{0}^{L}dx~f(x)\sin\left(\frac{n\pi x}{L}\right)
 ```
 
 ```math
-= \frac{2}{L} \frac{2T_{0}}{L} \left(\int_{0}^{L/2}dx~x~\text{sin}~\left(\frac{n\pi x}{L}\right) + \int_{L/2}^{L}dx(L-x)~\text{sin}~\left(\frac{n\pi x}{L}\right)\right)
+= \frac{2}{L} \frac{2T_{0}}{L} \left(\int_{0}^{L/2}dx~x\sin\left(\frac{n\pi x}{L}\right) + \int_{L/2}^{L}dx(L-x)\sin\left(\frac{n\pi x}{L}\right)\right)
 ```
 
 Compute to find
 
 ```math
-B_{n} = \frac{2}{L}\frac{2T_{0}}{L}\frac{2L^{2}}{n^{2}\pi^{2}}~\text{sin}\left(\frac{n\pi}{2}\right) = \frac{8T_{0}}{n^{2}\pi^{2}}~\text{sin}\left(\frac{n\pi}{2}\right)
+B_{n} = \frac{2}{L}\frac{2T_{0}}{L}\frac{2L^{2}}{n^{2}\pi^{2}}\sin\left(\frac{n\pi}{2}\right) = \frac{8T_{0}}{n^{2}\pi^{2}}\sin\left(\frac{n\pi}{2}\right)
 ```
 
 The sine portion is zero for even $n$, for odd $n$, it alternates in sign +1 for $n=1,5,9,...$ and -1 for $n=3,7,11,...$ which can be expressed as $(-1)^{(n-1)/2}$
@@ -723,7 +723,7 @@ The sine portion is zero for even $n$, for odd $n$, it alternates in sign +1 for
 Complete Solution
 
 ```math
-T(x,t) = \sum_{n} B_{n}~\text{sin}\left(\frac{n\pi x}{L}\right)e^{-t/\tau_{n}} = \frac{8T_{0}}{\pi^{2}} \sum_{\text{odd n}} \frac{1}{n^{2}}(-1)^{(n-1)/2}~\text{sin}~\left(\frac{n\pi x}{L}\right)e^{-t/\tau_{n}}
+T(x,t) = \sum_{n} B_{n}\sin\left(\frac{n\pi x}{L}\right)e^{-t/\tau_{n}} = \frac{8T_{0}}{\pi^{2}} \sum_{\text{odd n}} \frac{1}{n^{2}}(-1)^{(n-1)/2}\sin\left(\frac{n\pi x}{L}\right)e^{-t/\tau_{n}}
 ```
 
 As $t\rightarrow \infty$, $T(x,t)\rightarrow 0$ everywhere which means the bar reaches thermal equilibrium with the reservoir holding the ends at $T=0$
@@ -735,16 +735,16 @@ Consider a Rod that is fully insulated. At $t=0$, there is the same triangular d
 The rate of heat flow is proportional to the temperature gradient, $\partial T/ \partial x$. BCs are that when $\partial T/ \partial x = 0$ at $x=0$ and $x=L$ for all $t$. Separation starts the same:
 
 ```math
-X(x) = A~\text{cos}~kx + B~\text{sin}~kx
+X(x) = A\cos kx + B\sin kx
 ```
 
 Apply the BCs where $dX/dx = 0$ at $x=0$ and $x=L$:
 
 ```math
-\frac{dX}{dx} = -Ak~\text{sin}~kx + Bk~\text{cos}~kx
+\frac{dX}{dx} = -Ak\sin kx + Bk\cos kx
 ```
 
-At $x=0$, $B=0$. At $x=L$, $~\text{sin}~kl=0$ so $k=n\pi / L$ for $n$ integer. $n=0$ is allowed because a constant, non-zero temperature along the bar ($dT/dx = 0$ everywhere) is a valid solution. Therefore, $X(x)=A_{n}~\text{cos}(n\pi x/L)$ for $n>0$ and $X(x)=A_{0}$ for $n=0$
+At $x=0$, $B=0$. At $x=L$, $\sin kl=0$ so $k=n\pi / L$ for $n$ integer. $n=0$ is allowed because a constant, non-zero temperature along the bar ($dT/dx = 0$ everywhere) is a valid solution. Therefore, $X(x)=A_{n}\cos(n\pi x/L)$ for $n>0$ and $X(x)=A_{0}$ for $n=0$
 
 For $\theta (t)$
 
@@ -755,23 +755,23 @@ For $\theta (t)$
 For $n>0$ $\theta(t)=Ce^{-t/\tau_{n}}$ ($\tau_{n}=(L/n\pi h)^{2}$) For $n = 0$, $\theta_{t} = const.$, so the GS becomes
 
 ```math
-T(x,t) = A_{0} + \sum_{n=1}^{\infty} A_{n} ~\text{cos}\left(\frac{n\pi x}{L}\right) e^{-t/\tau_{n}}
+T(x,t) = A_{0} + \sum_{n=1}^{\infty} A_{n} \cos\left(\frac{n\pi x}{L}\right) e^{-t/\tau_{n}}
 ```
 
 Final step is to determine $A_{n}$, so use a half-range cosine series for $f(x)$ to find the coefficients.
 
 ```math
-T(x,0) = A_{0} + \sum_{n=1}^{\infty} A_{n} ~\text{cos}\left(\frac{n\pi x}{L}\right) = f(x) = \frac{1}{2}a_{0} + \sum_{n=1}^{\infty} a_{n} ~\text{cos}\left(\frac{n\pi x}{L}\right)
+T(x,0) = A_{0} + \sum_{n=1}^{\infty} A_{n} \cos\left(\frac{n\pi x}{L}\right) = f(x) = \frac{1}{2}a_{0} + \sum_{n=1}^{\infty} a_{n} \cos\left(\frac{n\pi x}{L}\right)
 ```
 
 ```math
-a_{n} = \frac{2}{L} \int_{0}^{L} dx~f(x)~\text{cos}\left(\frac{n\pi x}{L}\right)
+a_{n} = \frac{2}{L} \int_{0}^{L} dx~f(x)\cos\left(\frac{n\pi x}{L}\right)
 ```
 
 For $n>0$, $A_{n}=a_{n}$. For $n=0$, $A_{0} = a_{0}/2$
 
 ```math
-A_{0} = \frac{T_{0}}{2} \qquad A_{n} = \frac{4T_{0}}{n^{2}\pi^{2}} \left(2\text{cos}\left(\frac{n\pi}{2}\right) - \text{cos}~(n\pi) -1\right)
+A_{0} = \frac{T_{0}}{2} \qquad A_{n} = \frac{4T_{0}}{n^{2}\pi^{2}} \left(2\cos\left(\frac{n\pi}{2}\right) - \cos~(n\pi) -1\right)
 ```
 
 ## Inhomogeneous Boundary Conditions
@@ -801,26 +801,26 @@ Where $\tilde{T}(x,t)$ satisfies the PDE, including the time dependence. The BC 
 Calculating $\tilde{T}(x,t)$ goes the same way except the initial $f(x)$ is now $-T_{0}x/L$. Fourier coefficiets are:
 
 ```math
-B_{n} = \frac{2}{L}\int_{0}^{L}dx~f(x)\left(\frac{n\pi x}{L}\right) = -\frac{2}{L} \frac{T_{0}}{L} \int_{0}^{L} dx ~x~ \text{sin}\left(\frac{n \pi x}{L}\right)
+B_{n} = \frac{2}{L}\int_{0}^{L}dx~f(x)\left(\frac{n\pi x}{L}\right) = -\frac{2}{L} \frac{T_{0}}{L} \int_{0}^{L} dx ~x~ \sin\left(\frac{n \pi x}{L}\right)
 ```
 
 ```math
-= \frac{2T_{0}}{n\pi}~\text{cos}~n\pi = \frac{2T_{0}}{n\pi}(-1)^{n}
+= \frac{2T_{0}}{n\pi}\cos n\pi = \frac{2T_{0}}{n\pi}(-1)^{n}
 ```
 
 Full Solution
 
 ```math
-T(x,t) = T_{\infty}(x) + \tilde{T}(x,t) = T_{0}x/L + \sum_{n=1}^{\infty}B_{n}~\text{sin}\left(\frac{n\pi x}{L}\right)e^{-t/\tau_{n}}
+T(x,t) = T_{\infty}(x) + \tilde{T}(x,t) = T_{0}x/L + \sum_{n=1}^{\infty}B_{n}\sin\left(\frac{n\pi x}{L}\right)e^{-t/\tau_{n}}
 ```
 
 ```math
-T_{0}x/L + \frac{2T_{0}}{\pi} \sum_{n=1}^{\infty} \frac{(-1)^{n}}{n}~\text{sin}~\left(\frac{n\pi x}{L}\right)e^{-n^{2}\pi^{2}h^{2}t/L^{2}}
+T_{0}x/L + \frac{2T_{0}}{\pi} \sum_{n=1}^{\infty} \frac{(-1)^{n}}{n}\sin\left(\frac{n\pi x}{L}\right)e^{-n^{2}\pi^{2}h^{2}t/L^{2}}
 ```
 
 ### Waves on a String Driven by Oscillating one End
 
-The BC is $u(0,t)=u_{0}~\text{cos}~\omega_{0}t$. Solve the wave equation with BC at $x=0$, $u(L,t)=0$
+The BC is $u(0,t)=u_{0}\cos\omega_{0}t$. Solve the wave equation with BC at $x=0$, $u(L,t)=0$
 
 ```math
 \frac{\partial^{2}u}{\partial x^{2}}= \frac{1}{c^{2}}\frac{\partial^{2}u}{\partial t^{2}}
@@ -829,7 +829,7 @@ The BC is $u(0,t)=u_{0}~\text{cos}~\omega_{0}t$. Solve the wave equation with BC
 Express the solution as a sum of two terms
 
 ```math
-u(x,t) = u_{\infty}(x,t) + \tilde(x,t)
+u(x,t) = u_{\infty}(x,t) + \tilde{T}(x,t)
 ```
 
 > $u_{\infty}$ satisfies the inhomogeneous BC but not the initial conditions, while $\tilde{u}$ satisfies the initial conditions and homogeneous BC with $\tilde{u}=0$ at both ends of the string. If there were any damping of the string, this latter term would be transient, disappearing as $t\rightarrow \infty$, leaving the steady state solution $u_{\infty}(x,t)$
@@ -839,3 +839,498 @@ Replace the inhomogeneous driving term by a complex function $u_{0}e^{-i\omega t
 ```math
 u_{\infty}(x,t) = X(x)e^{-i\omega_{0}t}
 ```
+
+Substituting in the wave equation:
+
+```math
+e^{-i\omega_0t}\frac{d^2X}{dx^2}=-\frac{\omega_0^2}{c^2}Xe^{-i\omega_0t}
+```
+
+```math
+\frac{d^2X}{dx^2}=-\frac{\omega_0^2}{c^2}X
+```
+
+For $X(x)$
+
+```math
+X(x)=A\cos\left(\frac{\omega_0x}{c}\right)+B\sin\left(\frac{\omega_0x}{c}\right)
+```
+
+```math
+u_\infty(x,t)=\left(A\cos\left(\frac{\omega_0x}{c}\right)+B\sin\left(\frac{\omega_0x}{c}\right)\right)e^{-i\omega_0t}
+```
+
+Satisfy the BCs, At $x=0$
+
+```math
+u_\infty(0,t)=Ae^{-i\omega_0t}=u_0e^{-i\omega_0t}
+```
+
+So $A=u_{0}$, we also require $u_{\infty}(L,t)=0$
+
+```math
+u_\infty(L,t)=u_0\cos\left(\frac{\omega_0L}{c}\right)+B\sin\left(\frac{\omega_0L}{c}\right)=0.
+```
+
+This requires that
+
+```math
+B=-u_0\cot\left(\frac{\omega_0L}{c}\right).
+```
+
+Taking real:
+
+```math
+u_\infty(x,t)=u_0\left(\cos\left(\frac{\omega_0x}{c}\right)-\cot\left(\frac{\omega_0L}{c}\right)\sin\left(\frac{\omega_0x}{c}\right)\right)\cos\omega_0t
+```
+
+Full solution requires constructing $\tilde{u}(x,t)$ which is just the homogeneous problem from earlier.
+
+### Waves on a Driven String with Damping
+
+Finding the steady state solution for a damped semi-infinite string, driven so that $u(x,t)=u_{0}\cos\omega_{0}t$
+
+The wave equation for the damped string is
+
+```math
+\frac{\partial^{2}u}{\partial x^{2}} = \frac{1}{c^{2}}\left(\frac{\partial^{2}u}{\partial t^{2}} + 2\kappa\frac{\partial u}{\partial t}\right)
+```
+
+Solutions in the form
+
+```math
+u_{\infty}(x,t) = X(x)e^{-i\omega_{0}t}
+```
+
+Substituting into the wave equation gives
+
+```math
+\frac{d^{2}X}{dx^{2}} = -\frac{1}{c^{2}}(\omega_{0}^{2}+2i\kappa\omega_{0})X
+```
+
+Solutions have complex wavevector: $X(x)=Ae^{i(k+i\alpha)x}$
+
+```math
+-(k+i\alpha)^{2}=(-k^{2}+\alpha^{2}-2i\kappa\alpha)=-\frac{1}{c^{2}}(\omega_{0}^{2}+2i\kappa\omega_{0})
+```
+
+Equating the real and imaginary parts
+
+```math
+k^{2}-\alpha^{2}=\frac{\omega_{0}}{c} \qquad k\alpha = \frac{\kappa\omega_{0}}{c^{2}}
+```
+
+Assume $\alpha \ll k$, so the $\alpha^{2}$ term in the second equaion can be neglected. Then $k=\pm\frac{\omega_{0}}{c}$ and $\alpha=\pm\frac{\kappa}{c}$
+
+Keep only the positive solution for a forward wave.
+
+```math
+u_{\infty}(x,t)=Ae^{(ik-\frac{\kappa}{c})x}e^{-i\omega_{0}t}
+```
+
+BC $u_{\infty}(0,t)=u_{0}\cos\omega_{0}t$, gives $A=u_{0}$, Take real
+
+```math
+u_{\infty}(x,t)=u_{0}e^{-\frac{\kappa}{c}x}\cos\left(\frac{\omega_{0}}{c}x-\omega_{0}t\right)
+```
+
+This is a travelling wave that decays in amplitude as it propagates along the string. Damping term causes a decay with position, rather than time.
+
+> To find the full solution requires adding a transient term satisying the HBC, then using Fourier methods.
+
+For the finite string we need both solutions, this is beceause the wave is reflected at the boundary $x=L$, so there is propagation in both directions. GS is:
+
+```math
+u_\infty(x,t)=\left(Ae^{\left(ik-\frac{\kappa}{c}\right)x}+Be^{-\left(ik-\frac{\kappa}{c}\right)x}\right)e^{-i\omega_0t}
+```
+
+Where $k=\omega_{0}/c$, BCs at $x=0, u_{\infty}(0,t)=u_{0}e^{-\omega{0}}t$:
+
+```math
+A+B=u_0
+```
+
+At $x=L$, $u_{\infty}(L,t)=0$:
+
+```math
+Ae^{ikL}e^{-\frac{\kappa L}{c}}+Be^{-ikL}e^{\frac{\kappa L}{c}}=0
+```
+
+This leaves:
+
+```math
+A=\frac{-u_0e^{-ikL}e^{\frac{\kappa L}{c}}}{e^{ikL}e^{-\frac{\kappa L}{c}}-e^{-ikL}e^{\frac{\kappa L}{c}}},\quad B=\frac{u_0e^{ikL}e^{-\frac{\kappa L}{c}}}{e^{ikL}e^{-\frac{\kappa L}{c}}-e^{-ikL}e^{\frac{\kappa L}{c}}}
+```
+
+Complex solution is:
+
+```math
+u_{\infty}(x,t)=u_0e^{-i\omega_0t}\left(\frac{e^{i\left(k-\frac{\kappa}{c}\right)(L-x)}-e^{-i\left(k-\frac{\kappa}{c}\right)(x-L)}}{e^{ikL}e^{-\frac{\kappa L}{c}}-e^{-ikL}e^{\frac{\kappa L}{c}}}\right)
+```
+
+The final step is to find the real solution where the end oscillates as $u_{0}\cos\omega_{0}t$
+
+```math
+u_{\infty}(x,t)=\frac{u_0}{2\left(\cosh\left(\frac{2\alpha L}{c}\right)-\cos 2kL\right)}\left(\cos(kx-\omega_0t)e^{-\frac{\alpha(x-2L)}{c}}-\cos(k(x-2L)-\omega_0t)e^{-\frac{\alpha x}{c}} +\cos(kx+\omega_0t)e^{\frac{\alpha(x-2L)}{c}}-\cos(k(x-2L)+\omega_0t)e^{\frac{\alpha x}{c}}\right)
+```
+
+### Thermal Waves
+
+Angstrom bar exaperiment, one end of a bar is driven so that its temperature oscillates in time, while the other end is held isolated
+
+```math
+D\frac{\partial^{2}T}{\partial x^{2}} = \frac{\partial T}{\partial t}
+```
+
+> $D=h^{2}$, $T$ means the difference between the temperature of the bar and environment temperature. Negative values mean that the temperature is below that of the environment. Able to choose the origin for the temperature scale. One end of the bar $x=0$ is in contact with a reservoir whose temperature oscillates, so that:
+
+```math
+T(0,t)=T_{0}\cos \omega t
+```
+
+$T_{0}$ is a constant. The other end $x=L$ is isolated so $\partial T/ \partial x=0$. Assume the bar has infinite length, temperature oscillations decay exponentially as they travel down the bar. Other BC is that $T(x,t)\rightarrow 0$ as $x\rightarrow\infty$
+
+Look for solution with two parts
+
+```math
+T(x,t)= T_{\infty}(x,t) + \tilde{T}(x,t)
+```
+
+$T_{\infty}(x,t)$ satisfies the inhom BC but not the ICs while $\tilde{T}(x,t)$ satisfies HBCs and ensures that the full solution $T(x,t)$ satisfies the ICs
+
+## Spherical Polar Coordinates
+
+Spherical polar coordinates are related to cartesian coordinate by
+
+$$
+x=r\sin\theta\cos\phi \\ y = r\sin\theta\sin\phi \\ z= r\cos\theta
+$$
+
+The element of colume is $dV=r^{2}\sin\theta ~ dr ~d\theta ~d\phi$, to cover all space, we require that
+
+$$0 \leq r \leq \infty \\ 0\leq \theta < \pi \\0\leq \phi<2\pi$$
+
+The Laplacian operator in spherical polars is
+
+```math
+\nabla^2=\frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2\frac{\partial}{\partial r}\right)+\frac{1}{r^2\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial}{\partial\theta}\right)+\frac{1}{r^2\sin^2\theta}\frac{\partial^2}{\partial\phi^2}
+```
+
+Look at problems where the solutions are spherically symmetric. Where they depend only on $r$, not on $\theta$ or $\phi$. This makes the Laplacian simplify to just the $r$ terms for function $F(r)$
+
+```math
+\nabla^2F(r)=\frac{1}{r^2}\frac{d}{dr}\left(r^2\frac{dF(r)}{dr}\right)
+```
+
+### Laplace Equation
+
+Solve $\nabla^{2}V=0$ when $V(r)$ depends only on $r$
+
+```math
+\frac{1}{r^2}\frac{d}{dr}\left(r^2\frac{dV}{dr}\right)=0
+```
+
+Multiply by $r^{2}$ and integrate
+
+```math
+r^2\frac{dV}{dr}=A
+```
+
+$A$ is an integration constant, continue and the GS is:
+
+```math
+V(r)=-\frac{A}{r}+B
+```
+
+Where $B$ is another constant, these constants can be found but only when there are BCs
+
+### Wave Equation
+
+In 3D, the wave equation is:
+
+```math
+\nabla^2 u=\frac{1}{c^2}\frac{\partial^2u}{\partial t^2}
+```
+
+Look for spherically symmetric solutions, so $u(r,t)=u(r,t)$ and the wave equation can be written as:
+
+```math
+\frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2\frac{\partial u}{\partial r}\right)=\frac{1}{c^2}\frac{\partial^2u}{\partial t^2}
+```
+
+Look for separable solutions $u(r,t)=R(r)T(t)$, and substitute in wave equation
+
+```math
+\frac{1}{R(r)}\frac{1}{r^2}\frac{d}{dr}\left(r^2\frac{dR(r)}{dr}\right)=\frac{1}{T(t)}\frac{1}{c^2}\frac{d^2T(t)}{dt^2}
+```
+
+Each side is a function of just one of the variables, so we know it must be equal to a constant, we want wave-like solutions which oscillate in time and space, so make the constant negative. Use $-(\omega/c)^{2}$
+
+```math
+\frac{d^2T(t)}{dt^2}=-\omega^2T(t)
+```
+
+This has oscillatory solutions of the form $T(t)\sim e^{\pm i\omega t}$, express in terms of trig
+
+```math
+\frac{1}{r^2}\frac{d}{dr}\left(r^2\frac{dR}{dr}\right)=-\left(\frac{\omega}{c}\right)^{2}R(r)=-k^{2}R(r)
+```
+
+Where $k=\omega/c$. Define a new variable $\chi(r)$ by $R(r)=\chi(r)/r$
+
+```math
+\frac{dR}{dr}=-\frac{1}{r^2}\chi+\frac{1}{r}\frac{d\chi}{dr}
+```
+
+```math
+r^2\frac{dR}{dr}=-\chi+r\frac{d\chi}{dr}
+```
+
+Differentiate again
+
+```math
+\frac{d}{dr}\left(r^2\frac{dR}{dr}\right)=-\frac{d\chi}{dr}+\frac{d\chi}{dr}+r\frac{d^2\chi}{dr^2}=r\frac{d^2\chi}{dr^2}.
+```
+
+From earlier
+
+```math
+\frac{1}{r}\frac{d^2\chi}{dr^2}=-\frac{k^2}{r}\chi.
+```
+
+Cancel and solve to get $\chi(r) \sim e^{\pm ikr}$
+
+```math
+R(r)\sim\frac{e^{\pm ikr}}{r}.
+```
+
+Combine with $T(t)$ for full solution
+
+```math
+u(r,t)=\frac{A}{r}e^{i(kr-\omega t)}+\frac{B}{r}e^{-i(kr+\omega t)},
+```
+
+The first term represents a spherical wave going out from the origin while the second represents one going towards the origin. Depending on BCs, we may need one or both.
+
+> If $k>0$, $dr/dt>0$ and the points of constant phase move to increasing $r$ with time, it is an outgoing wave
+
+### Spherical Sound Wave
+
+Consider an example of a sound wave driven by a sphere whose radius oscillates with time. A sound wave can be described by the velocity potential $\phi(r, t)$, which satisfies the wave equition
+
+```math
+\nabla^2\phi=\frac{1}{c^2}\frac{\partial^2\phi}{\partial t^2}
+```
+
+Physical quantities of pressure, $p$, velocity, $u$, of the gas are related to $\phi$ by
+
+```math
+u(r,t)=-\nabla\phi\quad\text{and}\quad p(r,t)=\rho_0\frac{\partial\phi}{\partial t}
+```
+
+Where $p_{0}$ is the density of the gas. Solution is spherically symmetric so $u$ will have only a radial component, $u_{r}=-\frac{\partial \phi}{\partial r}$
+
+Wave will be generated by an oscillating sphere of radius $a$, centered on the origin. BCs at the surface of the sphere is that the velocity of the surface and the gas should be the same:
+
+```math
+u_r(a,t)=u_0e^{-i\omega t}
+```
+
+Using a complex driving term so the actual solution will come from taking the real part. Solve only for the steady state , no transient.
+
+The other BC is that the wve radiates outward, we do not have any incoming or reflected component
+
+```math
+\phi(r,t)=\frac{A}{r}e^{i(kr-\omega t)}
+```
+
+So
+
+```math
+u_r=-\frac{\partial\phi}{\partial r}=\frac{A}{r^2}e^{i(kr-\omega t)}-\frac{ikA}{r}e^{i(kr-\omega t)}=\frac{1-ikr}{r^2}Ae^{i(kr-\omega t)}
+```
+
+Hence,
+
+```math
+u_r(a,t)=\frac{1-ika}{a^2}Ae^{-i\omega t}e^{ika}
+```
+
+Bcs at the surface of the sphere requires $u_r(a,t)=u_0e^{i\omega t}$
+
+```math
+A=\frac{u_0a^2}{1-ika}e^{-ika}
+```
+
+Together,
+
+```math
+u_r(r,t)=u_0e^{-ika}\frac{1-ikr}{1-ika}\frac{a^2}{r^2}e^{i(kr-\omega t)}
+```
+
+And using, $\omega=ck$
+
+```math
+p(r,t)=\rho_0\frac{\partial\phi}{\partial t}=-\rho_0\frac{A}{r}i\omega e^{i(kr-\omega t)}=-\rho_0cu_0\frac{e^{-ika}}{1-ika}ika\frac{a}{r}e^{i(kr-\omega t)}
+```
+
+It can be shown that the intensity of the wave is $I(r)=\frac{1}{2}\mathrm{Re}(u_r^*p)$, Thus
+
+```math
+I(r)=\frac{1}{2}\rho_0cu_0^2\mathrm{Re}\left\{\frac{1+ikr}{1+ika}\frac{-ika}{1-ika}\frac{a^3}{r^3}\right\}
+```
+
+```math
+=\frac{1}{2}\frac{\rho_0cu_0^2}{1+k^2a^2}\frac{a^3}{r^3}\mathrm{Re}\{-ika+k^2ar\}=\frac{1}{2}\rho_0cu_0^2a^2\frac{1}{1+k^2a^2}\frac{k^2a^2}{r^2}
+```
+
+Since no angular dependance, the power radiated is just $4\pi r^{2}$ times the intensity, hence
+
+```math
+P=2\pi\rho_0cu_0^2a^2\frac{k^2a^2}{1+k^2a^2}
+```
+
+## Spherical Harmonics
+
+Even for systems with spherical symmetry, we can find solutions which do have an angular dependance. For these problems, find the same angular fuinctions, known as spherical harmonics.
+
+```math
+\nabla^2 V=\frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2\frac{\partial V}{\partial r}\right)+\frac{1}{r^2\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial V}{\partial\theta}\right)+\frac{1}{r^2\sin^2\theta}\frac{\partial^2 V}{\partial\phi^2}=0
+```
+
+By separating variables, so $V(r,\theta,\phi)=R(r)P(\theta)F(\phi)$,
+
+```math
+\frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2\frac{\partial V}{\partial r}\right)=P(\theta)F(\phi)\frac{1}{r^2}\frac{d}{dr}\left(r^2\frac{dR(r)}{dr}\right)
+```
+
+```math
+\frac{1}{r^2\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial V}{\partial\theta}\right)=\frac{R(r)F(\phi)}{r^2\sin\theta}\frac{d}{d\theta}\left(\sin\theta\frac{dP(\theta)}{d\theta}\right)
+```
+
+```math
+\frac{1}{r^2\sin^2\theta}\frac{\partial^2 V}{\partial\phi^2}=\frac{R(r)P(\theta)}{r^2\sin^2\theta}\frac{d^2F(\phi)}{d\phi^2}
+```
+
+Divide by $V=RPF$ and sub
+
+```math
+\frac{1}{R(r)}\frac{1}{r^2}\frac{d}{dr}\left(r^2\frac{dR(r)}{dr}\right)+\frac{1}{P(\theta)}\frac{1}{r^2\sin\theta}\frac{d}{d\theta}\left(\sin\theta\frac{dP(\theta)}{d\theta}\right)+\frac{1}{F(\phi)}\frac{1}{r^2\sin^2\theta}\frac{d^2F(\phi)}{d\phi^2}=0
+```
+
+Cannot separate yet, because the variables are still mixed together. Multiply by $r^{2}\sin^{2}\theta$
+
+```math
+\frac{\sin^2\theta}{R(r)}\frac{d}{dr}\left(r^2\frac{dR(r)}{dr}\right)+\frac{\sin\theta}{P(\theta)}\frac{d}{d\theta}\left(\sin\theta\frac{dP(\theta)}{d\theta}\right)+\frac{1}{F(\phi)}\frac{d^2F(\phi)}{d\phi^2}=0
+```
+
+See the first two terms depend only on $r$ and $\theta$, final term depends only on $\phi$. Can argue that the final term, and the sum of the first two terms, must be equal to constants, thus:
+
+```math
+\frac{1}{F(\phi)}\frac{d^2F(\phi)}{d\phi^2}=\text{const.}
+```
+
+Now $\phi$ is defined in the range $0\to 2\pi$. To make $F(\phi)$ single valued, it must repeat so $F(\phi)=F(\phi+2\pi)$. The solutions are therefore periodic so the separation constant must be negative.
+
+```math
+\frac{1}{F(\phi)}\frac{d^2F(\phi)}{d\phi^2}=-m^2,
+```
+
+Solutions of
+
+$$
+F(\phi) \sim \begin{cases} \sin m\phi \\ \cos m\phi \end{cases} \sim \begin{cases} e^{im\phi} \\ e^{-im\phi} \end{cases}
+$$
+
+Imposing the periodicity requirement $\sin m(\phi+2\pi)=\sin(m\phi+2m\pi)$, and for this to be eual to $\sin(m\phi)$, $m$ must be an integer. Sub back in and the final term is equal to $-m^{2}$
+
+```math
+\sin^2\theta\,\frac{d}{R(r)\,dr}\left(r^2\frac{dR(r)}{dr}\right)+\frac{\sin\theta}{P(\theta)}\frac{d}{d\theta}\left(\sin\theta\frac{dP(\theta)}{d\theta}\right)-m^2=0
+```
+
+Divide by $sin^{2}\theta$
+
+```math
+\frac{1}{R(r)}\frac{d}{dr}\left(r^2\frac{dR(r)}{dr}\right)+\frac{1}{\sin\theta P(\theta)}\frac{d}{d\theta}\left(\sin\theta\frac{dP(\theta)}{d\theta}\right)-\frac{m^2}{\sin^2\theta}=0
+```
+
+We have now separated the $r$ dependence. For the $P(\theta)$ terms
+
+```math
+\frac{1}{\sin\theta P(\theta)}\frac{d}{d\theta}\left(\sin\theta\frac{dP(\theta)}{d\theta}\right)-\frac{m^2}{\sin^2\theta}=\mathrm{const.}
+```
+
+Has well behaved solutions only if the constatnt is equal to $-l(l+1)$, where $l$ is an integer, thus $P(\theta)$ satisfies
+
+```math
+\frac{1}{\sin\theta}\frac{d}{d\theta}\left(\sin\theta\frac{dP(\theta)}{d\theta}\right)-\frac{m^2}{\sin^2\theta}P(\theta)+l(l+1)P(\theta)=0
+```
+
+```math
+These solutions are known as associated Legendre functions/ polynomials, they are written as
+```
+
+```math
+P(\theta)=P_l^m(\cos\theta)
+```
+
+Where $l$ and $m$ labels refer to the integers in the past equation. It is also required that $l\geq |m|$
+
+To complete the solution, solve for $R(r)$
+
+```math
+\frac{d}{dr}\left(r^2\frac{dR(r)}{dr}\right)-l(l+1)R(r)=0
+```
+
+Looking for solutions of the form $R(r)=r^v$, then $r^2\frac{dR}{dr}=v r^{v+1}$ and the first term $v(v+1)=l(l+1)$. The equation is satisfied if $v(v+1)=l(l+1)$ where $v=l$ and $v=-(l+1)$
+
+```math
+R(r)=Ar^l+Br^{-(l+1)}
+```
+
+> Same factors appear when solving Schrodinger equation and the Coulomb potential
+
+They are called Spherical harmonics. For all spherically symmetric equations, the seperable solutions take the form
+
+```math
+f(r,\theta,\phi)=R(r)Y_l^m(\theta,\phi),
+```
+
+And spherical harmonics are
+
+```math
+Y_l^m(\theta,\phi)=P_l^m(\cos\theta)e^{im\phi}.
+```
+
+### Properties of Spherical Harmonics
+
+$$
+l=0 \quad
+\begin{cases}
+Y_0^0(\theta,\phi)=\sqrt{\frac{1}{4\pi}}
+\end{cases}
+$$
+
+$$
+l=1\quad
+\begin{cases}
+Y_1^{-1}(\theta,\phi)=\sqrt{\frac{3}{8\pi}}\sin\theta\,e^{-i\phi} \\
+Y_1^0(\theta,\phi)=\sqrt{\frac{3}{4\pi}}\cos\theta \\
+Y_1^1(\theta,\phi)=-\sqrt{\frac{3}{8\pi}}\sin\theta\,e^{i\phi}
+\end{cases}
+$$
+
+$$
+l=2\quad
+\begin{cases}
+Y_2^{-2}(\theta,\phi)=\sqrt{\frac{15}{32\pi}}\sin^2\theta\,e^{-2i\phi} \\
+Y_2^{-1}(\theta,\phi)=\sqrt{\frac{15}{8\pi}}\sin\theta\cos\theta\,e^{-i\phi} \\
+Y_2^0(\theta,\phi)=\sqrt{\frac{5}{16\pi}}(3\cos^2\theta-1) \\
+Y_2^1(\theta,\phi)=-\sqrt{\frac{15}{8\pi}}\sin\theta\cos\theta\,e^{i\phi}\\
+Y_2^2(\theta,\phi)=\sqrt{\frac{15}{32\pi}}\sin^2\theta\,e^{2i\phi}
+\end{cases}
+$$
+
+Functions get more complicated and abundant with increasing $l$. More generally, for higher values of $l$, we get functions up to the $l^{\text{th}}$ order in the sines and cosines, for even $l$ there are only even powers, odd $l$, odd powers
+
+These can be proven as solutions by substitution back into the associated Legendre equation.
